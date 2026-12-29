@@ -1,0 +1,73 @@
+{
+  "n_instances": 2877,
+  "mean_tie_group": 1.0034758428919013,
+  "frac_with_ties": 0.0006951685783802572,
+  "max_tie_group": 9,
+  "frac_opt_rank_le5": 0.3232533889468196,
+  "HR@5": {
+    "pessimistic": 0.3232533889468196,
+    "expected": 0.3232533889468196,
+    "optimistic": 0.3232533889468196
+  },
+  "NDCG@5": {
+    "pessimistic": 0.21604711097732673,
+    "expected": 0.21604711097732673,
+    "optimistic": 0.21604711097732673
+  },
+  "HR@10": {
+    "pessimistic": 0.49113660062565173,
+    "expected": 0.49113660062565173,
+    "optimistic": 0.49113660062565173
+  },
+  "NDCG@10": {
+    "pessimistic": 0.2703290245068762,
+    "expected": 0.27032902450687624,
+    "optimistic": 0.2703290245068762
+  },
+  "HR@20": {
+    "pessimistic": 0.7035106013208203,
+    "expected": 0.7035106013208203,
+    "optimistic": 0.7035106013208203
+  },
+  "NDCG@20": {
+    "pessimistic": 0.3237917985669459,
+    "expected": 0.3237917985669459,
+    "optimistic": 0.3237917985669459
+  },
+  "HR@50": {
+    "pessimistic": 0.9311783107403545,
+    "expected": 0.9311783107403545,
+    "optimistic": 0.9311783107403545
+  },
+  "NDCG@50": {
+    "pessimistic": 0.36924166694490607,
+    "expected": 0.36924166694490607,
+    "optimistic": 0.36924166694490607
+  },
+  "config": {
+    "model_name": "BidirectionalJaccard",
+    "dataset": "ML_1MTOPK",
+    "random_seed": "0",
+    "lr": 0.0001,
+    "l2": 1e-06,
+    "emb_size": 64,
+    "signature_size": 128,
+    "max_hop": 1,
+    "max_way": 2,
+    "include_item_side": 1,
+    "include_user_side": 1,
+    "batch_size": 256
+  },
+  "candidate_count": 100,
+  "source_checkpoint": "BidirectionalJaccard__ML_1MTOPK__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=1__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+  "source_sha256": "a9ed99eeb290554ef94a985ea4507749f6bd4aedcc82619b0ec20b316bee94e7",
+  "scalar_feature_pairs_checked": 500,
+  "seconds": 63.77267569999822,
+  "historical_comparisons": [
+    {
+      "file": "tie_aware_ML_1MTOPK_hop1_ml1m.json",
+      "max_metric_difference": 0.0,
+      "matches_to_4_decimals": true
+    }
+  ]
+}

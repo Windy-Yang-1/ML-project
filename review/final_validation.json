@@ -1,0 +1,103 @@
+{
+  "historical_checkpoints_rescored": 14,
+  "new_training_runs_completed_with_weights": 1,
+  "ranking_sets_with_pop": 17,
+  "historical_comparisons": [
+    {
+      "reevaluation": "metrics_Grocery_and_Gourmet_Food_bprmf_amazon.json",
+      "file": "tie_aware_Grocery_and_Gourmet_Food_bprmf_amazon.json",
+      "max_metric_difference": 2.7755575615628914e-17,
+      "matches_to_4_decimals": true
+    },
+    {
+      "reevaluation": "metrics_Grocery_and_Gourmet_Food_ext12.json",
+      "file": "tie_aware_Grocery_and_Gourmet_Food_ext12.json",
+      "max_metric_difference": 6.811525100469673e-05,
+      "matches_to_4_decimals": false
+    },
+    {
+      "reevaluation": "metrics_Grocery_and_Gourmet_Food_ext12.json",
+      "file": "tie_aware_Grocery_and_Gourmet_Food_main2hop.json",
+      "max_metric_difference": 0.005585450582385354,
+      "matches_to_4_decimals": false
+    },
+    {
+      "reevaluation": "metrics_Grocery_and_Gourmet_Food_hop1.json",
+      "file": "tie_aware_Grocery_and_Gourmet_Food_hop1.json",
+      "max_metric_difference": 0.0013623050200939901,
+      "matches_to_4_decimals": false
+    },
+    {
+      "reevaluation": "metrics_Grocery_and_Gourmet_Food_item_only.json",
+      "file": "tie_aware_Grocery_and_Gourmet_Food_item_only.json",
+      "max_metric_difference": 6.811525100469673e-05,
+      "matches_to_4_decimals": false
+    },
+    {
+      "reevaluation": "metrics_Grocery_and_Gourmet_Food_lightgcn_amazon.json",
+      "file": "tie_aware_Grocery_and_Gourmet_Food_lightgcn_amazon.json",
+      "max_metric_difference": 0.0,
+      "matches_to_4_decimals": true
+    },
+    {
+      "reevaluation": "metrics_Grocery_and_Gourmet_Food_sig256.json",
+      "file": "tie_aware_Grocery_and_Gourmet_Food_sig256.json",
+      "max_metric_difference": 5.551115123125783e-17,
+      "matches_to_4_decimals": true
+    },
+    {
+      "reevaluation": "metrics_Grocery_and_Gourmet_Food_user_only.json",
+      "file": "tie_aware_Grocery_and_Gourmet_Food_user_only.json",
+      "max_metric_difference": 6.811525100469673e-05,
+      "matches_to_4_decimals": false
+    },
+    {
+      "reevaluation": "metrics_Grocery_and_Gourmet_Food_way3.json",
+      "file": "tie_aware_Grocery_and_Gourmet_Food_way3.json",
+      "max_metric_difference": 0.0,
+      "matches_to_4_decimals": true
+    },
+    {
+      "reevaluation": "metrics_ML_1MTOPK_bprmf_ml1m.json",
+      "file": "tie_aware_ML_1MTOPK_bprmf_ml1m.json",
+      "max_metric_difference": 0.0,
+      "matches_to_4_decimals": true
+    },
+    {
+      "reevaluation": "metrics_ML_1MTOPK_hop1_ml1m.json",
+      "file": "tie_aware_ML_1MTOPK_hop1_ml1m.json",
+      "max_metric_difference": 0.0,
+      "matches_to_4_decimals": true
+    },
+    {
+      "reevaluation": "metrics_ML_1MTOPK_lightgcn_ml1m.json",
+      "file": "tie_aware_ML_1MTOPK_lightgcn_ml1m.json",
+      "max_metric_difference": 0.0,
+      "matches_to_4_decimals": true
+    },
+    {
+      "reevaluation": "metrics_ML_1MTOPK_lr3e5_ml1m.json",
+      "file": "tie_aware_ML_1MTOPK_lr3e5_ml1m.json",
+      "max_metric_difference": 0.0,
+      "matches_to_4_decimals": true
+    },
+    {
+      "reevaluation": "metrics_ML_1MTOPK_seed1_ml1m.json",
+      "file": "tie_aware_ML_1MTOPK_seed1_ml1m.json",
+      "max_metric_difference": 0.0,
+      "matches_to_4_decimals": true
+    },
+    {
+      "reevaluation": "metrics_ML_1MTOPK_seed2_ml1m.json",
+      "file": "tie_aware_ML_1MTOPK_seed2_ml1m.json",
+      "max_metric_difference": 0.0,
+      "matches_to_4_decimals": true
+    }
+  ],
+  "main_retraining": {
+    "HR@5": 0.32538655404945166,
+    "NDCG@5": 0.21721261305538994
+  },
+  "short_checkpoint_hashes_and_sidecars_valid": true,
+  "report_image_links_valid": true
+}

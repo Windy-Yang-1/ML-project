@@ -1,0 +1,1548 @@
+{
+  "Grocery_and_Gourmet_Food": {
+    "bprmf_amazon": {
+      "HR5_expected": 0.35692391526462774,
+      "NDCG5_expected": 0.24903474000285675,
+      "vs": {
+        "hop1": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.06595632880687351,
+            "ci95_user_cluster": [
+              0.05853863141167804,
+              0.0738137288535493
+            ],
+            "delta_user_macro": 0.06595632880687351,
+            "ci95_user_macro": [
+              0.05853863141167804,
+              0.0738137288535493
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.053004582746310695,
+            "ci95_user_cluster": [
+              0.047593007791948416,
+              0.05867821137371053
+            ],
+            "delta_user_macro": 0.053004582746310695,
+            "ci95_user_macro": [
+              0.047593007791948416,
+              0.05867821137371053
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.03058374770111028,
+            "ci95_user_cluster": [
+              0.023908453102649684,
+              0.03739697568285537
+            ],
+            "delta_user_macro": 0.03058374770111028,
+            "ci95_user_macro": [
+              0.023908453102649684,
+              0.03739697568285537
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.027258994183411364,
+            "ci95_user_cluster": [
+              0.02262941790986902,
+              0.032063625564351314
+            ],
+            "delta_user_macro": 0.027258994183411364,
+            "ci95_user_macro": [
+              0.02262941790986902,
+              0.032063625564351314
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "ext12": {
+      "HR5_expected": 0.3236155575233295,
+      "NDCG5_expected": 0.21644273957008253,
+      "vs": {
+        "hop1": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.03264797106557524,
+            "ci95_user_cluster": [
+              0.026939611919849196,
+              0.03835635038178497
+            ],
+            "delta_user_macro": 0.03264797106557524,
+            "ci95_user_macro": [
+              0.026939611919849196,
+              0.03835635038178497
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.020412582313536487,
+            "ci95_user_cluster": [
+              0.016744710339118462,
+              0.024097345138923334
+            ],
+            "delta_user_macro": 0.020412582313536487,
+            "ci95_user_macro": [
+              0.016744710339118462,
+              0.024097345138923334
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "bprmf_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.033308357741298276,
+            "ci95_user_cluster": [
+              -0.04052857434779647,
+              -0.026088141134800083
+            ],
+            "delta_user_macro": -0.033308357741298276,
+            "ci95_user_macro": [
+              -0.04052857434779647,
+              -0.026088141134800083
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.032592000432774215,
+            "ci95_user_cluster": [
+              -0.03775907639872366,
+              -0.027454795043350463
+            ],
+            "delta_user_macro": -0.032592000432774215,
+            "ci95_user_macro": [
+              -0.03775907639872366,
+              -0.027454795043350463
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.002724610040187998,
+            "ci95_user_cluster": [
+              -0.010421633403719092,
+              0.004768067570328997
+            ],
+            "delta_user_macro": -0.002724610040187998,
+            "ci95_user_macro": [
+              -0.010421633403719092,
+              0.004768067570328997
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.005333006249362847,
+            "ci95_user_cluster": [
+              -0.010772030502905532,
+              0.00029265261715727295
+            ],
+            "delta_user_macro": -0.005333006249362847,
+            "ci95_user_macro": [
+              -0.010772030502905532,
+              0.00029265261715727295
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "hop1": {
+      "HR5_expected": 0.2909675864577542,
+      "NDCG5_expected": 0.19603015725654607,
+      "vs": {
+        "bprmf_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.06595632880687351,
+            "ci95_user_cluster": [
+              -0.07381372885354931,
+              -0.058538631411678047
+            ],
+            "delta_user_macro": -0.06595632880687351,
+            "ci95_user_macro": [
+              -0.07381372885354931,
+              -0.058538631411678047
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.053004582746310695,
+            "ci95_user_cluster": [
+              -0.05867821137371053,
+              -0.047593007791948416
+            ],
+            "delta_user_macro": -0.053004582746310695,
+            "ci95_user_macro": [
+              -0.05867821137371053,
+              -0.047593007791948416
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.03537258110576324,
+            "ci95_user_cluster": [
+              -0.04359412955567895,
+              -0.02754237360916833
+            ],
+            "delta_user_macro": -0.03537258110576324,
+            "ci95_user_macro": [
+              -0.04359412955567895,
+              -0.02754237360916833
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.02574558856289933,
+            "ci95_user_cluster": [
+              -0.03190102678097893,
+              -0.01973467944007816
+            ],
+            "delta_user_macro": -0.02574558856289933,
+            "ci95_user_macro": [
+              -0.03190102678097893,
+              -0.01973467944007816
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "item_only": {
+      "HR5_expected": 0.29291771677678624,
+      "NDCG5_expected": 0.19357445315248073,
+      "vs": {
+        "hop1": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.0019501303190320857,
+            "ci95_user_cluster": [
+              -0.0046004256974255435,
+              0.008608718842230665
+            ],
+            "delta_user_macro": 0.0019501303190320857,
+            "ci95_user_macro": [
+              -0.0046004256974255435,
+              0.008608718842230665
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.00245570410406534,
+            "ci95_user_cluster": [
+              -0.006940901962382095,
+              0.0021941436471396665
+            ],
+            "delta_user_macro": -0.00245570410406534,
+            "ci95_user_macro": [
+              -0.006940901962382095,
+              0.0021941436471396665
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "bprmf_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.06400619848784143,
+            "ci95_user_cluster": [
+              -0.07139759723452081,
+              -0.05686086608541654
+            ],
+            "delta_user_macro": -0.06400619848784143,
+            "ci95_user_macro": [
+              -0.07139759723452081,
+              -0.05686086608541654
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.05546028685037603,
+            "ci95_user_cluster": [
+              -0.06064337288778999,
+              -0.05020050939085723
+            ],
+            "delta_user_macro": -0.05546028685037603,
+            "ci95_user_macro": [
+              -0.06064337288778999,
+              -0.05020050939085723
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.03342245078673115,
+            "ci95_user_cluster": [
+              -0.04088344061485367,
+              -0.02609011363894377
+            ],
+            "delta_user_macro": -0.03342245078673115,
+            "ci95_user_macro": [
+              -0.04088344061485367,
+              -0.02609011363894377
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.02820129266696467,
+            "ci95_user_cluster": [
+              -0.033521730842949855,
+              -0.02277802077252407
+            ],
+            "delta_user_macro": -0.02820129266696467,
+            "ci95_user_macro": [
+              -0.033521730842949855,
+              -0.02277802077252407
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "lightgcn_amazon": {
+      "HR5_expected": 0.32634016756351747,
+      "NDCG5_expected": 0.22177574581944537,
+      "vs": {
+        "hop1": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.03537258110576324,
+            "ci95_user_cluster": [
+              0.02754237360916833,
+              0.04359412955567895
+            ],
+            "delta_user_macro": 0.03537258110576324,
+            "ci95_user_macro": [
+              0.02754237360916833,
+              0.04359412955567895
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.02574558856289933,
+            "ci95_user_cluster": [
+              0.019734679440078156,
+              0.031901026780978926
+            ],
+            "delta_user_macro": 0.02574558856289933,
+            "ci95_user_macro": [
+              0.019734679440078156,
+              0.031901026780978926
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "bprmf_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.03058374770111028,
+            "ci95_user_cluster": [
+              -0.03739697568285539,
+              -0.023908453102649684
+            ],
+            "delta_user_macro": -0.03058374770111028,
+            "ci95_user_macro": [
+              -0.03739697568285539,
+              -0.023908453102649684
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.027258994183411364,
+            "ci95_user_cluster": [
+              -0.032063625564351314,
+              -0.02262941790986903
+            ],
+            "delta_user_macro": -0.027258994183411364,
+            "ci95_user_macro": [
+              -0.032063625564351314,
+              -0.02262941790986903
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "pop": {
+      "HR5_expected": 0.20512907840065392,
+      "NDCG5_expected": 0.12931218928030708,
+      "vs": {
+        "hop1": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.08583850805710033,
+            "ci95_user_cluster": [
+              -0.09418666489067422,
+              -0.07736530751965023
+            ],
+            "delta_user_macro": -0.08583850805710033,
+            "ci95_user_macro": [
+              -0.09418666489067422,
+              -0.07736530751965023
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.066717967976239,
+            "ci95_user_cluster": [
+              -0.07269218182660792,
+              -0.060632852944627495
+            ],
+            "delta_user_macro": -0.066717967976239,
+            "ci95_user_macro": [
+              -0.07269218182660792,
+              -0.060632852944627495
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "bprmf_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.15179483686397385,
+            "ci95_user_cluster": [
+              -0.16000300842358606,
+              -0.1437444656358559
+            ],
+            "delta_user_macro": -0.15179483686397385,
+            "ci95_user_macro": [
+              -0.16000300842358606,
+              -0.1437444656358559
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.1197225507225497,
+            "ci95_user_cluster": [
+              -0.12552495118664986,
+              -0.11411113047026004
+            ],
+            "delta_user_macro": -0.1197225507225497,
+            "ci95_user_macro": [
+              -0.12552495118664986,
+              -0.11411113047026004
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.12121108916286356,
+            "ci95_user_cluster": [
+              -0.12794314647049476,
+              -0.11459198964648186
+            ],
+            "delta_user_macro": -0.12121108916286356,
+            "ci95_user_macro": [
+              -0.12794314647049476,
+              -0.11459198964648186
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.09246355653913833,
+            "ci95_user_cluster": [
+              -0.0970027984675939,
+              -0.08801305408742084
+            ],
+            "delta_user_macro": -0.09246355653913833,
+            "ci95_user_macro": [
+              -0.0970027984675939,
+              -0.08801305408742084
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "retrained_seed0": {
+      "HR5_expected": 0.32538655404945166,
+      "NDCG5_expected": 0.21721261305538994,
+      "vs": {
+        "hop1": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.034418967591697436,
+            "ci95_user_cluster": [
+              0.029081997203783256,
+              0.04002291879603032
+            ],
+            "delta_user_macro": 0.034418967591697436,
+            "ci95_user_macro": [
+              0.029081997203783256,
+              0.04002291879603032
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.021182455798843862,
+            "ci95_user_cluster": [
+              0.01772178508710366,
+              0.02466673684041601
+            ],
+            "delta_user_macro": 0.021182455798843862,
+            "ci95_user_macro": [
+              0.01772178508710366,
+              0.02466673684041601
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "bprmf_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.03153736121517608,
+            "ci95_user_cluster": [
+              -0.03875757782167427,
+              -0.024249029357673185
+            ],
+            "delta_user_macro": -0.03153736121517608,
+            "ci95_user_macro": [
+              -0.03875757782167427,
+              -0.024249029357673185
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.03182212694746684,
+            "ci95_user_cluster": [
+              -0.0371001759109106,
+              -0.02673455836478948
+            ],
+            "delta_user_macro": -0.03182212694746684,
+            "ci95_user_macro": [
+              -0.0371001759109106,
+              -0.02673455836478948
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.0009536135140657993,
+            "ci95_user_cluster": [
+              -0.008446291124582794,
+              0.006675294598460595
+            ],
+            "delta_user_macro": -0.0009536135140657993,
+            "ci95_user_macro": [
+              -0.008446291124582794,
+              0.006675294598460595
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.004563132764055471,
+            "ci95_user_cluster": [
+              -0.01022003997339832,
+              0.0011032246940519518
+            ],
+            "delta_user_macro": -0.004563132764055471,
+            "ci95_user_macro": [
+              -0.01022003997339832,
+              0.0011032246940519518
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "sig256": {
+      "HR5_expected": 0.32565901505347045,
+      "NDCG5_expected": 0.2178344655944329,
+      "vs": {
+        "hop1": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.03469142859571624,
+            "ci95_user_cluster": [
+              0.029204126106960243,
+              0.04031707302500026
+            ],
+            "delta_user_macro": 0.03469142859571624,
+            "ci95_user_macro": [
+              0.029204126106960243,
+              0.04031707302500026
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.021804308337886835,
+            "ci95_user_cluster": [
+              0.018187448664543433,
+              0.025386212145903114
+            ],
+            "delta_user_macro": 0.021804308337886835,
+            "ci95_user_macro": [
+              0.018187448664543433,
+              0.025386212145903114
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "bprmf_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.03126490021115728,
+            "ci95_user_cluster": [
+              -0.03875757782167427,
+              -0.024180914106668484
+            ],
+            "delta_user_macro": -0.03126490021115728,
+            "ci95_user_macro": [
+              -0.03875757782167427,
+              -0.024180914106668484
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.031200274408423857,
+            "ci95_user_cluster": [
+              -0.0363680101314476,
+              -0.026219542229981782
+            ],
+            "delta_user_macro": -0.031200274408423857,
+            "ci95_user_macro": [
+              -0.0363680101314476,
+              -0.026219542229981782
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.0006811525100469995,
+            "ci95_user_cluster": [
+              -0.007969484367549894,
+              0.0067451127307403885
+            ],
+            "delta_user_macro": -0.0006811525100469995,
+            "ci95_user_macro": [
+              -0.007969484367549894,
+              0.0067451127307403885
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.003941280225012493,
+            "ci95_user_cluster": [
+              -0.009316004943054918,
+              0.0016000927731572702
+            ],
+            "delta_user_macro": -0.003941280225012493,
+            "ci95_user_macro": [
+              -0.009316004943054918,
+              0.0016000927731572702
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "user_only": {
+      "HR5_expected": 0.3021193342128078,
+      "NDCG5_expected": 0.197486111545394,
+      "vs": {
+        "hop1": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.011151747755053561,
+            "ci95_user_cluster": [
+              0.005601913210630119,
+              0.016794426998148888
+            ],
+            "delta_user_macro": 0.011151747755053561,
+            "ci95_user_macro": [
+              0.005601913210630119,
+              0.016794426998148888
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.0014559542888479239,
+            "ci95_user_cluster": [
+              -0.002146749345751047,
+              0.005137872026877784
+            ],
+            "delta_user_macro": 0.0014559542888479239,
+            "ci95_user_macro": [
+              -0.002146749345751047,
+              0.005137872026877784
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "bprmf_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.05480458105181995,
+            "ci95_user_cluster": [
+              -0.06269365640813918,
+              -0.047146113468887314
+            ],
+            "delta_user_macro": -0.05480458105181995,
+            "ci95_user_macro": [
+              -0.06269365640813918,
+              -0.047146113468887314
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.051548628457462775,
+            "ci95_user_cluster": [
+              -0.05748676264893182,
+              -0.045801943275876444
+            ],
+            "delta_user_macro": -0.051548628457462775,
+            "ci95_user_macro": [
+              -0.05748676264893182,
+              -0.045801943275876444
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.02422083335070967,
+            "ci95_user_cluster": [
+              -0.03265241829992674,
+              -0.016066141530517254
+            ],
+            "delta_user_macro": -0.02422083335070967,
+            "ci95_user_macro": [
+              -0.03265241829992674,
+              -0.016066141530517254
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.02428963427405141,
+            "ci95_user_cluster": [
+              -0.030649244111783304,
+              -0.018031734810476856
+            ],
+            "delta_user_macro": -0.02428963427405141,
+            "ci95_user_macro": [
+              -0.030649244111783304,
+              -0.018031734810476856
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "way3": {
+      "HR5_expected": 0.3247735167904094,
+      "NDCG5_expected": 0.21780109969468567,
+      "vs": {
+        "hop1": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.03380593033265514,
+            "ci95_user_cluster": [
+              0.02815605889712389,
+              0.039601849695699305
+            ],
+            "delta_user_macro": 0.03380593033265514,
+            "ci95_user_macro": [
+              0.02815605889712389,
+              0.039601849695699305
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.021770942438139596,
+            "ci95_user_cluster": [
+              0.018103517023410315,
+              0.025457287470731896
+            ],
+            "delta_user_macro": 0.021770942438139596,
+            "ci95_user_macro": [
+              0.018103517023410315,
+              0.025457287470731896
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "bprmf_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.03215039847421838,
+            "ci95_user_cluster": [
+              -0.03950684558272597,
+              -0.024998297118724883
+            ],
+            "delta_user_macro": -0.03215039847421838,
+            "ci95_user_macro": [
+              -0.03950684558272597,
+              -0.024998297118724883
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.031233640308171107,
+            "ci95_user_cluster": [
+              -0.03649311256628342,
+              -0.026152456731202926
+            ],
+            "delta_user_macro": -0.031233640308171107,
+            "ci95_user_macro": [
+              -0.03649311256628342,
+              -0.026152456731202926
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_amazon": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.001566650773108099,
+            "ci95_user_cluster": [
+              -0.009195558885634494,
+              0.005994142088413596
+            ],
+            "delta_user_macro": -0.001566650773108099,
+            "ci95_user_macro": [
+              -0.009195558885634494,
+              0.005994142088413596
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.003974646124759735,
+            "ci95_user_cluster": [
+              -0.009588590576046727,
+              0.0016506811628509677
+            ],
+            "delta_user_macro": -0.003974646124759735,
+            "ci95_user_macro": [
+              -0.009588590576046727,
+              0.0016506811628509677
+            ],
+            "n_users": 14681,
+            "n_instances": 14681,
+            "repetitions": 5000
+          }
+        }
+      }
+    }
+  },
+  "ML_1MTOPK": {
+    "bprmf_ml1m": {
+      "HR5_expected": 0.3524504692387904,
+      "NDCG5_expected": 0.2389158352563646,
+      "vs": {
+        "hop1_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.029197080291970802,
+            "ci95_user_cluster": [
+              -0.005597451373823335,
+              0.06728855166410255
+            ],
+            "delta_user_macro": 0.08330903747877472,
+            "ci95_user_macro": [
+              0.043682418644549935,
+              0.12306469924221508
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.022868724279037845,
+            "ci95_user_cluster": [
+              0.0006444240892170218,
+              0.04807077772898373
+            ],
+            "delta_user_macro": 0.052657473071283,
+            "ci95_user_macro": [
+              0.027047195738937522,
+              0.07764037528325705
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.005908932916232186,
+            "ci95_user_cluster": [
+              -0.06208786993961185,
+              0.041985302316089664
+            ],
+            "delta_user_macro": 0.04751178747403705,
+            "ci95_user_macro": [
+              0.007397002699874162,
+              0.08924203894701467
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.0037851486485551925,
+            "ci95_user_cluster": [
+              -0.04293015930653302,
+              0.029700918460088516
+            ],
+            "delta_user_macro": 0.028199299191216075,
+            "ci95_user_macro": [
+              0.0018152814887011125,
+              0.05510119212854204
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "hop1_ml1m": {
+      "HR5_expected": 0.3232533889468196,
+      "NDCG5_expected": 0.21604711097732673,
+      "vs": {
+        "bprmf_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.029197080291970802,
+            "ci95_user_cluster": [
+              -0.06728855166410258,
+              0.005597451373823328
+            ],
+            "delta_user_macro": -0.08330903747877472,
+            "ci95_user_macro": [
+              -0.12306469924221508,
+              -0.04368241864454995
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.022868724279037845,
+            "ci95_user_cluster": [
+              -0.04807077772898373,
+              -0.0006444240892170401
+            ],
+            "delta_user_macro": -0.052657473071283,
+            "ci95_user_macro": [
+              -0.07764037528325705,
+              -0.027047195738937536
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.03510601320820299,
+            "ci95_user_cluster": [
+              -0.07256464469419933,
+              -0.0012250165013367393
+            ],
+            "delta_user_macro": -0.03579725000473767,
+            "ci95_user_macro": [
+              -0.06845530766956563,
+              -0.003343343532638717
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.02665387292759304,
+            "ci95_user_cluster": [
+              -0.05280696535677819,
+              -0.003292532572102276
+            ],
+            "delta_user_macro": -0.02445817388006691,
+            "ci95_user_macro": [
+              -0.047604628888122065,
+              -0.000704227266632109
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "lightgcn_ml1m": {
+      "HR5_expected": 0.3583594021550226,
+      "NDCG5_expected": 0.24270098390491973,
+      "vs": {
+        "hop1_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.03510601320820299,
+            "ci95_user_cluster": [
+              0.0012250165013367271,
+              0.07256464469419932
+            ],
+            "delta_user_macro": 0.03579725000473767,
+            "ci95_user_macro": [
+              0.003343343532638668,
+              0.06845530766956562
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.02665387292759304,
+            "ci95_user_cluster": [
+              0.003292532572102272,
+              0.05280696535677819
+            ],
+            "delta_user_macro": 0.02445817388006691,
+            "ci95_user_macro": [
+              0.0007042272666321056,
+              0.047604628888122065
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        },
+        "bprmf_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.005908932916232186,
+            "ci95_user_cluster": [
+              -0.04198530231608969,
+              0.06208786993961183
+            ],
+            "delta_user_macro": -0.04751178747403705,
+            "ci95_user_macro": [
+              -0.08924203894701475,
+              -0.0073970026998741775
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.0037851486485551925,
+            "ci95_user_cluster": [
+              -0.029700918460088543,
+              0.04293015930653299
+            ],
+            "delta_user_macro": -0.028199299191216075,
+            "ci95_user_macro": [
+              -0.055101192128542045,
+              -0.0018152814887011201
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "lr3e5_ml1m": {
+      "HR5_expected": 0.3395898505387556,
+      "NDCG5_expected": 0.22783082487851372,
+      "vs": {
+        "hop1_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.016336461591936045,
+            "ci95_user_cluster": [
+              0.004492984274246611,
+              0.028882285699395598
+            ],
+            "delta_user_macro": 0.01295132989646526,
+            "ci95_user_macro": [
+              -0.0058485156258611965,
+              0.03145741396825593
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.011783713901186977,
+            "ci95_user_cluster": [
+              0.005108468706233105,
+              0.018689337231203997
+            ],
+            "delta_user_macro": 0.0071038966464029305,
+            "ci95_user_macro": [
+              -0.0021393633145884742,
+              0.01637904784318851
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        },
+        "bprmf_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.012860618700034758,
+            "ci95_user_cluster": [
+              -0.05181292043660388,
+              0.024933381526438838
+            ],
+            "delta_user_macro": -0.07035770758230947,
+            "ci95_user_macro": [
+              -0.11058026284336928,
+              -0.029692059033780933
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.011085010377850864,
+            "ci95_user_cluster": [
+              -0.03601251356910282,
+              0.011865788775990196
+            ],
+            "delta_user_macro": -0.04555357642488005,
+            "ci95_user_macro": [
+              -0.07201519036893848,
+              -0.018952968299446073
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.018769551616266946,
+            "ci95_user_cluster": [
+              -0.04832937319185449,
+              0.009278733760012259
+            ],
+            "delta_user_macro": -0.022845920108272414,
+            "ci95_user_macro": [
+              -0.053251154688317974,
+              0.008474838408540093
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.014870159026406062,
+            "ci95_user_cluster": [
+              -0.0383000977163271,
+              0.00678126698861624
+            ],
+            "delta_user_macro": -0.017354277233663982,
+            "ci95_user_macro": [
+              -0.039291846502885,
+              0.004926560419342285
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "pop": {
+      "HR5_expected": 0.335245046923879,
+      "NDCG5_expected": 0.2267222927925349,
+      "vs": {
+        "hop1_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.011991657977059436,
+            "ci95_user_cluster": [
+              -0.024371004812181282,
+              0.05008627495034961
+            ],
+            "delta_user_macro": -0.006122479684895669,
+            "ci95_user_macro": [
+              -0.04200130719479134,
+              0.030349039176696083
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.010675181815208155,
+            "ci95_user_cluster": [
+              -0.014450586582771156,
+              0.037253436220058535
+            ],
+            "delta_user_macro": -0.008145422603756336,
+            "ci95_user_macro": [
+              -0.03269065353759495,
+              0.016424644730396256
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        },
+        "bprmf_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.017205422314911366,
+            "ci95_user_cluster": [
+              -0.072505292605205,
+              0.04327723488485492
+            ],
+            "delta_user_macro": -0.08943151716367041,
+            "ci95_user_macro": [
+              -0.13019088951967414,
+              -0.04931842216644001
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.012193542463829688,
+            "ci95_user_cluster": [
+              -0.050969552570966026,
+              0.030310888002569914
+            ],
+            "delta_user_macro": -0.06080289567503931,
+            "ci95_user_macro": [
+              -0.08921471510236315,
+              -0.033160704270631676
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.023114355231143552,
+            "ci95_user_cluster": [
+              -0.04540112389295341,
+              0.003051082214931036
+            ],
+            "delta_user_macro": -0.04191972968963334,
+            "ci95_user_macro": [
+              -0.07028535446671837,
+              -0.014130601822539614
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.015978691112384886,
+            "ci95_user_cluster": [
+              -0.031045072024958955,
+              0.0013546128024708559
+            ],
+            "delta_user_macro": -0.032603596483823244,
+            "ci95_user_macro": [
+              -0.04986657799732989,
+              -0.01557873117238811
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "seed1_ml1m": {
+      "HR5_expected": 0.33507125477928396,
+      "NDCG5_expected": 0.22553794926687723,
+      "vs": {
+        "hop1_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.011817865832464372,
+            "ci95_user_cluster": [
+              0.00037652186509961016,
+              0.023907124059186994
+            ],
+            "delta_user_macro": 0.01009296788028758,
+            "ci95_user_macro": [
+              -0.007683534274419653,
+              0.027832188807684947
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.00949083828955046,
+            "ci95_user_cluster": [
+              0.0031758841324753162,
+              0.016124543823138812
+            ],
+            "delta_user_macro": 0.006237922109061359,
+            "ci95_user_macro": [
+              -0.0023480797856023014,
+              0.014659746983954707
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        },
+        "bprmf_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.01737921445950643,
+            "ci95_user_cluster": [
+              -0.05657000538862688,
+              0.020956984528184446
+            ],
+            "delta_user_macro": -0.07321606959848714,
+            "ci95_user_macro": [
+              -0.11347706263353301,
+              -0.03237010829550324
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.01337788598948738,
+            "ci95_user_cluster": [
+              -0.038861416425362914,
+              0.00982062935841293
+            ],
+            "delta_user_macro": -0.04641955096222162,
+            "ci95_user_macro": [
+              -0.0727713323450202,
+              -0.020027730489132946
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.023288147375738616,
+            "ci95_user_cluster": [
+              -0.05255031764209236,
+              0.004385964302461003
+            ],
+            "delta_user_macro": -0.025704282124450084,
+            "ci95_user_macro": [
+              -0.05692499453866097,
+              0.005977512481552072
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.017163034638042578,
+            "ci95_user_cluster": [
+              -0.04035931671596816,
+              0.00478414422013777
+            ],
+            "delta_user_macro": -0.01822025177100555,
+            "ci95_user_macro": [
+              -0.04047174067061259,
+              0.00424461880911553
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        }
+      }
+    },
+    "seed2_ml1m": {
+      "HR5_expected": 0.3357664233576642,
+      "NDCG5_expected": 0.22622219113529304,
+      "vs": {
+        "hop1_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": 0.01251303441084463,
+            "ci95_user_cluster": [
+              0.0014138611892802763,
+              0.02443453797208737
+            ],
+            "delta_user_macro": 0.010967363474208578,
+            "ci95_user_macro": [
+              -0.0069132534454298174,
+              0.028754561406118172
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": 0.010175080157966313,
+            "ci95_user_cluster": [
+              0.003926407861303862,
+              0.016717434142004668
+            ],
+            "delta_user_macro": 0.007308348328279269,
+            "ci95_user_macro": [
+              -0.0014139700747173784,
+              0.015773204646467448
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        },
+        "bprmf_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.016684045881126174,
+            "ci95_user_cluster": [
+              -0.05510449239107775,
+              0.021222738762393674
+            ],
+            "delta_user_macro": -0.07234167400456616,
+            "ci95_user_macro": [
+              -0.11239326271005641,
+              -0.031994333351710445
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.012693644121071528,
+            "ci95_user_cluster": [
+              -0.037589913831330056,
+              0.010105684949501228
+            ],
+            "delta_user_macro": -0.04534912474300371,
+            "ci95_user_macro": [
+              -0.07148039342143937,
+              -0.019008733029289137
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        },
+        "lightgcn_ml1m": {
+          "HR@5_exp": {
+            "delta_instance_weighted": -0.02259297879735836,
+            "ci95_user_cluster": [
+              -0.052488077518788145,
+              0.005954637891863379
+            ],
+            "delta_user_macro": -0.024829886530529095,
+            "ci95_user_macro": [
+              -0.05581763549777127,
+              0.006904724090231263
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          },
+          "NDCG@5_exp": {
+            "delta_instance_weighted": -0.016478792769626726,
+            "ci95_user_cluster": [
+              -0.040132800324611105,
+              0.0059642932603642725
+            ],
+            "delta_user_macro": -0.017149825551787644,
+            "ci95_user_macro": [
+              -0.039443868733822086,
+              0.0054403434025728364
+            ],
+            "n_users": 226,
+            "n_instances": 2877,
+            "repetitions": 5000
+          }
+        }
+      }
+    }
+  }
+}

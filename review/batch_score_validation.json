@@ -1,0 +1,12 @@
+{
+  "checkpoint": "Grocery_and_Gourmet_Food_hop1",
+  "users": 512,
+  "candidate_pairs": 51200,
+  "features_exactly_equal": true,
+  "scores_within_float32_tolerance": true,
+  "different_score_positions": 68,
+  "max_score_difference": 1.1920928955078125e-07,
+  "HR5_expected_original_batch": 0.30084501692333104,
+  "HR5_expected_regrouped_batch": 0.30086536197541436,
+  "note": "Regrouping rows into batches can change float32 rounding and exact tie groups despite identical features."
+}

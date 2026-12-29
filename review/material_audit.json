@@ -1,0 +1,270 @@
+{
+  "datasets": {
+    "Grocery_and_Gourmet_Food": {
+      "phases": {
+        "train": {
+          "rows": 121892,
+          "users": 14681,
+          "items": 8687,
+          "duplicate_positive_rows": 0,
+          "min_time": 965779200,
+          "max_time": 1405987200,
+          "sha256": "026610b38a04930b84468cd6a7407ec9de52393d42eff910d9783856f21adaa6"
+        },
+        "dev": {
+          "rows": 14681,
+          "users": 14681,
+          "items": 5443,
+          "duplicate_positive_rows": 0,
+          "min_time": 1149206400,
+          "max_time": 1406073600,
+          "sha256": "524aeba840c7170281902406f394071bb8d4d8ffc4185d80ed7d1bc3ab03de32",
+          "negative_counts": {
+            "99": 14681
+          },
+          "issues": {
+            "negative_duplicates": 8172,
+            "positive_in_negatives": 0,
+            "known_positive_in_negatives": 0,
+            "positive_seen_in_train": 0,
+            "cold_users": 0
+          },
+          "max_instances_per_user": 1
+        },
+        "test": {
+          "rows": 14681,
+          "users": 14681,
+          "items": 5230,
+          "duplicate_positive_rows": 0,
+          "min_time": 1149206400,
+          "max_time": 1406073600,
+          "sha256": "9d5591a373a17575f2988f5b5951fa5027fb695c53ce0f857f9497168db51f20",
+          "negative_counts": {
+            "99": 14681
+          },
+          "issues": {
+            "negative_duplicates": 8172,
+            "positive_in_negatives": 0,
+            "known_positive_in_negatives": 0,
+            "positive_seen_in_train": 0,
+            "cold_users": 0
+          },
+          "max_instances_per_user": 1
+        }
+      },
+      "total_users": 14681,
+      "total_items": 8713,
+      "train_unique_pairs": 121892,
+      "density": 0.0009529099248783297,
+      "train_dev_positive_overlap": 0,
+      "train_test_positive_overlap": 0,
+      "dev_test_positive_overlap": 0
+    },
+    "ML_1MTOPK": {
+      "phases": {
+        "train": {
+          "rows": 568731,
+          "users": 6032,
+          "items": 3125,
+          "duplicate_positive_rows": 0,
+          "min_time": 956703932,
+          "max_time": 1028491275,
+          "sha256": "73dfcbc28453083d7866c00b142575c8414cc4e31432c2e84a005b29807b296f"
+        },
+        "dev": {
+          "rows": 2589,
+          "users": 217,
+          "items": 1200,
+          "duplicate_positive_rows": 0,
+          "min_time": 1028505826,
+          "max_time": 1037482366,
+          "sha256": "57aaa5b1e57c55037dbe86bdf2904cfbf1ad18022cb6da85b611469dde3f7cb0",
+          "negative_counts": {
+            "99": 2589
+          },
+          "issues": {
+            "negative_duplicates": 0,
+            "positive_in_negatives": 0,
+            "known_positive_in_negatives": 0,
+            "positive_seen_in_train": 0,
+            "cold_users": 0
+          },
+          "max_instances_per_user": 250
+        },
+        "test": {
+          "rows": 2877,
+          "users": 226,
+          "items": 1260,
+          "duplicate_positive_rows": 0,
+          "min_time": 1037515747,
+          "max_time": 1046454590,
+          "sha256": "6284b29f8426e602aa97a1ffa197f02dd6bc70a9a09125a2e50633c605265478",
+          "negative_counts": {
+            "99": 2877
+          },
+          "issues": {
+            "negative_duplicates": 0,
+            "positive_in_negatives": 0,
+            "known_positive_in_negatives": 0,
+            "positive_seen_in_train": 0,
+            "cold_users": 0
+          },
+          "max_instances_per_user": 220
+        }
+      },
+      "total_users": 6032,
+      "total_items": 3125,
+      "train_unique_pairs": 568731,
+      "density": 0.030171405835543768,
+      "train_dev_positive_overlap": 0,
+      "train_test_positive_overlap": 0,
+      "dev_test_positive_overlap": 0
+    }
+  },
+  "provenance": [
+    {
+      "analysis": "tie_aware_Grocery_and_Gourmet_Food_bprmf_amazon.json",
+      "checkpoint": "BPRMF__Grocery_and_Gourmet_Food__0__lr=0.001__l2=1e-06__emb_size=64__batch_size=64.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\BPRMF\\BPRMF__Grocery_and_Gourmet_Food__0__lr=0.001__l2=1e-06__emb_size=64__batch_size=64.pt",
+      "historical_HR5_expected": 0.35692391526462774,
+      "sha256": "07a2461cdf7676e91ed90f89e461c9edc118b2c972c6065e113738bcbbae4051"
+    },
+    {
+      "analysis": "tie_aware_Grocery_and_Gourmet_Food_ext12.json",
+      "checkpoint": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\BidirectionalJaccard\\BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "historical_HR5_expected": 0.3236155575233295,
+      "sha256": "7ac05fdffd9656b0b7163da3ab4c8eacc89ed4cdaeee4f0c6bf07d7a572a09bb"
+    },
+    {
+      "analysis": "tie_aware_Grocery_and_Gourmet_Food_hop1.json",
+      "checkpoint": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=1__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\BidirectionalJaccard\\BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=1__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "historical_HR5_expected": 0.2909233434717306,
+      "sha256": "6bc6725c8bac5134ea53bc78746b3613deee9f92bfa37314daae19d9797aa4c6"
+    },
+    {
+      "analysis": "tie_aware_Grocery_and_Gourmet_Food_item_only.json",
+      "checkpoint": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=0__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\BidirectionalJaccard\\BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=0__batch_size=256.pt",
+      "historical_HR5_expected": 0.2929233930477034,
+      "sha256": "e5b353c4ba6f1135412a22b43014a769b2028ae2fd6256f37c81c86b7c584ff3"
+    },
+    {
+      "analysis": "tie_aware_Grocery_and_Gourmet_Food_lightgcn_amazon.json",
+      "checkpoint": "LightGCN__Grocery_and_Gourmet_Food__0__lr=0.001__l2=1e-08__emb_size=64__n_layers=3__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\LightGCN\\LightGCN__Grocery_and_Gourmet_Food__0__lr=0.001__l2=1e-08__emb_size=64__n_layers=3__batch_size=256.pt",
+      "historical_HR5_expected": 0.32634016756351747,
+      "sha256": "e604324bc1d5fdd98f24659c41e10c4552b4e485b9e4127e0e631eb686311a07"
+    },
+    {
+      "analysis": "tie_aware_Grocery_and_Gourmet_Food_main2hop.json",
+      "checkpoint": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\BidirectionalJaccard\\BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "historical_HR5_expected": 0.32538655404945166,
+      "sha256": "7ac05fdffd9656b0b7163da3ab4c8eacc89ed4cdaeee4f0c6bf07d7a572a09bb"
+    },
+    {
+      "analysis": "tie_aware_Grocery_and_Gourmet_Food_sig256.json",
+      "checkpoint": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=256__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\BidirectionalJaccard\\BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=256__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "historical_HR5_expected": 0.32565901505347045,
+      "sha256": "cbff6f1f1bcd0bbedd6aeec898e5f0e5b3b3e2cf1ec37f12c0d394eff27622e4"
+    },
+    {
+      "analysis": "tie_aware_Grocery_and_Gourmet_Food_user_only.json",
+      "checkpoint": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=0__include_user_side=1__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\BidirectionalJaccard\\BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=0__include_user_side=1__batch_size=256.pt",
+      "historical_HR5_expected": 0.30208527658730544,
+      "sha256": "b597730f02a7ec7b40c8cb1de324bbb8276cb02ff72e267e2332f4a82516d373"
+    },
+    {
+      "analysis": "tie_aware_Grocery_and_Gourmet_Food_way3.json",
+      "checkpoint": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=3__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\BidirectionalJaccard\\BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=3__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "historical_HR5_expected": 0.3247735167904094,
+      "sha256": "00efc836e47ecf9df90d9d8460cd76db9d3c1f56b236aa79c2c65e854eb16c15"
+    },
+    {
+      "analysis": "tie_aware_ML_1MTOPK_bprmf_ml1m.json",
+      "checkpoint": "BPRMF__ML_1MTOPK__0__lr=0.001__l2=1e-06__emb_size=64__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\BPRMF\\BPRMF__ML_1MTOPK__0__lr=0.001__l2=1e-06__emb_size=64__batch_size=256.pt",
+      "historical_HR5_expected": 0.3524504692387904,
+      "sha256": "0405a940dbd19f264649bc92cf09ef6b02cb555ea29a3f5c9d88a78aeb415458"
+    },
+    {
+      "analysis": "tie_aware_ML_1MTOPK_hop1_ml1m.json",
+      "checkpoint": "BidirectionalJaccard__ML_1MTOPK__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=1__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\BidirectionalJaccard\\BidirectionalJaccard__ML_1MTOPK__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=1__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "historical_HR5_expected": 0.3232533889468196,
+      "sha256": "a9ed99eeb290554ef94a985ea4507749f6bd4aedcc82619b0ec20b316bee94e7"
+    },
+    {
+      "analysis": "tie_aware_ML_1MTOPK_lightgcn_ml1m.json",
+      "checkpoint": "LightGCN__ML_1MTOPK__0__lr=0.001__l2=1e-08__emb_size=64__n_layers=3__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\LightGCN\\LightGCN__ML_1MTOPK__0__lr=0.001__l2=1e-08__emb_size=64__n_layers=3__batch_size=256.pt",
+      "historical_HR5_expected": 0.3583594021550226,
+      "sha256": "781fbe07e6e203602c61b79648b78238c5c18ccb44f941b171b4f49e3c2f4a28"
+    },
+    {
+      "analysis": "tie_aware_ML_1MTOPK_lr3e5_ml1m.json",
+      "checkpoint": "BidirectionalJaccard__ML_1MTOPK__0__lr=3e-05__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\BidirectionalJaccard\\BidirectionalJaccard__ML_1MTOPK__0__lr=3e-05__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "historical_HR5_expected": 0.3395898505387556,
+      "sha256": "f66bb1977b052d88410c4c2f32f3e1d67050900043884cc65081a3fa8ca287c5"
+    },
+    {
+      "analysis": "tie_aware_ML_1MTOPK_main2hop_ml1m.json",
+      "checkpoint": "BidirectionalJaccard__ML_1MTOPK__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "checkpoint_present": false,
+      "original_named_checkpoint_present": false,
+      "stored_checkpoint": "model\\BidirectionalJaccard\\BidirectionalJaccard__ML_1MTOPK__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "historical_HR5_expected": 0.3354188390684741,
+      "sha256": null
+    },
+    {
+      "analysis": "tie_aware_ML_1MTOPK_seed1_ml1m.json",
+      "checkpoint": "BidirectionalJaccard__ML_1MTOPK__1__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\BidirectionalJaccard\\BidirectionalJaccard__ML_1MTOPK__1__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "historical_HR5_expected": 0.33507125477928396,
+      "sha256": "2f3bf6edc059dcab035c28614520a0e123753a1d44080304296238653c63a026"
+    },
+    {
+      "analysis": "tie_aware_ML_1MTOPK_seed2_ml1m.json",
+      "checkpoint": "BidirectionalJaccard__ML_1MTOPK__2__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "checkpoint_present": true,
+      "original_named_checkpoint_present": true,
+      "stored_checkpoint": "model\\BidirectionalJaccard\\BidirectionalJaccard__ML_1MTOPK__2__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "historical_HR5_expected": 0.3357664233576642,
+      "sha256": "85b8213deaae5e655472b8685b19ae40524b26c31b57a632b70bee14d9255124"
+    }
+  ]
+}

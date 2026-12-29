@@ -1,0 +1,34 @@
+# ---- python / editor ----
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.DS_Store
+*.xlsx
+
+# ---- upstream ReChorus dirs (not used by this project) ----
+figure/
+doc/
+search.py
+
+# ---- experiment artifacts: kept on disk, but large / regenerable --------
+# (see _to_delete/README.md and PROJECT_README.md)
+model/
+log/
+*.pkl
+*.pt
+*.npy
+_to_delete/
+analysis/rec_snapshots/
+analysis/resume/
+_backup_pre_extension/
+
+# ---- large dataset files (rebuilt on demand) ----
+# Prepared ML_1MTOPK CSVs are small enough to accompany course code.
+data/MovieLens_1M/ml-1m/
+
+# Local environment and report preview caches
+.venv/
+review/pdf_preview/
+review/manual_check/

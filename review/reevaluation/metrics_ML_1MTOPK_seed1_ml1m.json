@@ -1,0 +1,73 @@
+{
+  "n_instances": 2877,
+  "mean_tie_group": 1.0,
+  "frac_with_ties": 0.0,
+  "max_tie_group": 1,
+  "frac_opt_rank_le5": 0.33507125477928396,
+  "HR@5": {
+    "pessimistic": 0.33507125477928396,
+    "expected": 0.33507125477928396,
+    "optimistic": 0.33507125477928396
+  },
+  "NDCG@5": {
+    "pessimistic": 0.2255379492668772,
+    "expected": 0.22553794926687723,
+    "optimistic": 0.2255379492668772
+  },
+  "HR@10": {
+    "pessimistic": 0.502606882168926,
+    "expected": 0.502606882168926,
+    "optimistic": 0.502606882168926
+  },
+  "NDCG@10": {
+    "pessimistic": 0.2794628391915405,
+    "expected": 0.2794628391915406,
+    "optimistic": 0.2794628391915405
+  },
+  "HR@20": {
+    "pessimistic": 0.7017726798748697,
+    "expected": 0.7017726798748697,
+    "optimistic": 0.7017726798748697
+  },
+  "NDCG@20": {
+    "pessimistic": 0.3298273350418084,
+    "expected": 0.3298273350418084,
+    "optimistic": 0.3298273350418084
+  },
+  "HR@50": {
+    "pessimistic": 0.924226624956552,
+    "expected": 0.924226624956552,
+    "optimistic": 0.924226624956552
+  },
+  "NDCG@50": {
+    "pessimistic": 0.3745438479455355,
+    "expected": 0.3745438479455355,
+    "optimistic": 0.3745438479455355
+  },
+  "config": {
+    "model_name": "BidirectionalJaccard",
+    "dataset": "ML_1MTOPK",
+    "random_seed": "1",
+    "lr": 0.0001,
+    "l2": 1e-06,
+    "emb_size": 64,
+    "signature_size": 128,
+    "max_hop": 2,
+    "max_way": 2,
+    "include_item_side": 1,
+    "include_user_side": 1,
+    "batch_size": 256
+  },
+  "candidate_count": 100,
+  "source_checkpoint": "BidirectionalJaccard__ML_1MTOPK__1__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+  "source_sha256": "2f3bf6edc059dcab035c28614520a0e123753a1d44080304296238653c63a026",
+  "scalar_feature_pairs_checked": 500,
+  "seconds": 129.19716100000005,
+  "historical_comparisons": [
+    {
+      "file": "tie_aware_ML_1MTOPK_seed1_ml1m.json",
+      "max_metric_difference": 0.0,
+      "matches_to_4_decimals": true
+    }
+  ]
+}

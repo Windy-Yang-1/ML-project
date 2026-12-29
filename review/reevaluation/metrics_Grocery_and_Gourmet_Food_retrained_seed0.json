@@ -1,0 +1,71 @@
+{
+  "n_instances": 14681,
+  "mean_tie_group": 1.226551324841632,
+  "frac_with_ties": 0.07036305428785505,
+  "max_tie_group": 85,
+  "frac_opt_rank_le5": 0.32538655404945166,
+  "HR@5": {
+    "pessimistic": 0.32538655404945166,
+    "expected": 0.32538655404945166,
+    "optimistic": 0.32538655404945166
+  },
+  "NDCG@5": {
+    "pessimistic": 0.21721261305538994,
+    "expected": 0.21721261305538994,
+    "optimistic": 0.21721261305538994
+  },
+  "HR@10": {
+    "pessimistic": 0.4410462502554322,
+    "expected": 0.4411265289441163,
+    "optimistic": 0.4411824807574416
+  },
+  "NDCG@10": {
+    "pessimistic": 0.2547710627906963,
+    "expected": 0.2547979613495399,
+    "optimistic": 0.2548194271584987
+  },
+  "HR@20": {
+    "pessimistic": 0.5471698113207547,
+    "expected": 0.5472691794516322,
+    "optimistic": 0.5474422723247735
+  },
+  "NDCG@20": {
+    "pessimistic": 0.2815623231576376,
+    "expected": 0.28159474807925533,
+    "optimistic": 0.28164618948586373
+  },
+  "HR@50": {
+    "pessimistic": 0.756624208160207,
+    "expected": 0.7571866359785518,
+    "optimistic": 0.7578502826782917
+  },
+  "NDCG@50": {
+    "pessimistic": 0.3229654810362289,
+    "expected": 0.3230860786834136,
+    "optimistic": 0.3232310722843827
+  },
+  "config": {
+    "model_name": "BidirectionalJaccard",
+    "dataset": "Grocery_and_Gourmet_Food",
+    "random_seed": "0",
+    "lr": 0.0001,
+    "l2": 1e-06,
+    "emb_size": 64,
+    "batch_size": 256,
+    "signature_size": 128,
+    "max_hop": 2,
+    "max_way": 2,
+    "include_item_side": 1,
+    "include_user_side": 1,
+    "mlp_hidden": [
+      64,
+      32
+    ]
+  },
+  "candidate_count": 100,
+  "source_checkpoint": "runs/20261229_005725_479092_BidirectionalJaccard/best.pt",
+  "source_sha256": "89ea61cf6c4ffd32a4c6d6d95a3e6201c6d8cf56ee8390c3ff6f6866cbba9aff",
+  "scalar_feature_pairs_checked": 500,
+  "seconds": 55.48338009999861,
+  "independent_retraining": true
+}

@@ -1,0 +1,48 @@
+{
+  "n_instances": 2877,
+  "mean_tie_group": 1.116440736878693,
+  "frac_with_ties": 0.08654848800834203,
+  "max_tie_group": 6,
+  "frac_opt_rank_le5": 0.33611400764685434,
+  "HR@5": {
+    "pessimistic": 0.3343760862009037,
+    "expected": 0.335245046923879,
+    "optimistic": 0.33611400764685434
+  },
+  "NDCG@5": {
+    "pessimistic": 0.22629471107091417,
+    "expected": 0.2267222927925349,
+    "optimistic": 0.2271498745141556
+  },
+  "HR@10": {
+    "pessimistic": 0.494612443517553,
+    "expected": 0.4947862356621481,
+    "optimistic": 0.49496002780674314
+  },
+  "NDCG@10": {
+    "pessimistic": 0.2777200645712994,
+    "expected": 0.2779147964613083,
+    "optimistic": 0.27810952835131714
+  },
+  "HR@20": {
+    "pessimistic": 0.6889120611748349,
+    "expected": 0.68908585331943,
+    "optimistic": 0.6892596454640251
+  },
+  "NDCG@20": {
+    "pessimistic": 0.3267814545627563,
+    "expected": 0.3269888990949613,
+    "optimistic": 0.32719640287665436
+  },
+  "HR@50": {
+    "pessimistic": 0.9245742092457421,
+    "expected": 0.9245742092457421,
+    "optimistic": 0.9245742092457421
+  },
+  "NDCG@50": {
+    "pessimistic": 0.3741384378606476,
+    "expected": 0.37433328524803344,
+    "optimistic": 0.3745282581639569
+  },
+  "candidate_count": 100
+}

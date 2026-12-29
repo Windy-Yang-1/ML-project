@@ -1,0 +1,280 @@
+{
+  "available": [
+    {
+      "file": "review/checkpoints/Grocery_and_Gourmet_Food_bprmf_amazon.pt",
+      "config": {
+        "model_name": "BPRMF",
+        "dataset": "Grocery_and_Gourmet_Food",
+        "random_seed": "0",
+        "lr": 0.001,
+        "l2": 1e-06,
+        "emb_size": 64,
+        "batch_size": 64
+      },
+      "source_filename": "BPRMF__Grocery_and_Gourmet_Food__0__lr=0.001__l2=1e-06__emb_size=64__batch_size=64.pt",
+      "sha256": "07a2461cdf7676e91ed90f89e461c9edc118b2c972c6065e113738bcbbae4051"
+    },
+    {
+      "file": "review/checkpoints/Grocery_and_Gourmet_Food_ext12.pt",
+      "config": {
+        "model_name": "BidirectionalJaccard",
+        "dataset": "Grocery_and_Gourmet_Food",
+        "random_seed": "0",
+        "lr": 0.0001,
+        "l2": 1e-06,
+        "emb_size": 64,
+        "signature_size": 128,
+        "max_hop": 2,
+        "max_way": 2,
+        "include_item_side": 1,
+        "include_user_side": 1,
+        "batch_size": 256
+      },
+      "source_filename": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "sha256": "7ac05fdffd9656b0b7163da3ab4c8eacc89ed4cdaeee4f0c6bf07d7a572a09bb"
+    },
+    {
+      "file": "review/checkpoints/Grocery_and_Gourmet_Food_hop1.pt",
+      "config": {
+        "model_name": "BidirectionalJaccard",
+        "dataset": "Grocery_and_Gourmet_Food",
+        "random_seed": "0",
+        "lr": 0.0001,
+        "l2": 1e-06,
+        "emb_size": 64,
+        "signature_size": 128,
+        "max_hop": 1,
+        "max_way": 2,
+        "include_item_side": 1,
+        "include_user_side": 1,
+        "batch_size": 256
+      },
+      "source_filename": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=1__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "sha256": "6bc6725c8bac5134ea53bc78746b3613deee9f92bfa37314daae19d9797aa4c6"
+    },
+    {
+      "file": "review/checkpoints/Grocery_and_Gourmet_Food_item_only.pt",
+      "config": {
+        "model_name": "BidirectionalJaccard",
+        "dataset": "Grocery_and_Gourmet_Food",
+        "random_seed": "0",
+        "lr": 0.0001,
+        "l2": 1e-06,
+        "emb_size": 64,
+        "signature_size": 128,
+        "max_hop": 2,
+        "max_way": 2,
+        "include_item_side": 1,
+        "include_user_side": 0,
+        "batch_size": 256
+      },
+      "source_filename": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=0__batch_size=256.pt",
+      "sha256": "e5b353c4ba6f1135412a22b43014a769b2028ae2fd6256f37c81c86b7c584ff3"
+    },
+    {
+      "file": "review/checkpoints/Grocery_and_Gourmet_Food_lightgcn_amazon.pt",
+      "config": {
+        "model_name": "LightGCN",
+        "dataset": "Grocery_and_Gourmet_Food",
+        "random_seed": "0",
+        "lr": 0.001,
+        "l2": 1e-08,
+        "emb_size": 64,
+        "n_layers": 3,
+        "batch_size": 256
+      },
+      "source_filename": "LightGCN__Grocery_and_Gourmet_Food__0__lr=0.001__l2=1e-08__emb_size=64__n_layers=3__batch_size=256.pt",
+      "sha256": "e604324bc1d5fdd98f24659c41e10c4552b4e485b9e4127e0e631eb686311a07"
+    },
+    {
+      "file": "review/checkpoints/Grocery_and_Gourmet_Food_sig256.pt",
+      "config": {
+        "model_name": "BidirectionalJaccard",
+        "dataset": "Grocery_and_Gourmet_Food",
+        "random_seed": "0",
+        "lr": 0.0001,
+        "l2": 1e-06,
+        "emb_size": 64,
+        "signature_size": 256,
+        "max_hop": 2,
+        "max_way": 2,
+        "include_item_side": 1,
+        "include_user_side": 1,
+        "batch_size": 256
+      },
+      "source_filename": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=256__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "sha256": "cbff6f1f1bcd0bbedd6aeec898e5f0e5b3b3e2cf1ec37f12c0d394eff27622e4"
+    },
+    {
+      "file": "review/checkpoints/Grocery_and_Gourmet_Food_user_only.pt",
+      "config": {
+        "model_name": "BidirectionalJaccard",
+        "dataset": "Grocery_and_Gourmet_Food",
+        "random_seed": "0",
+        "lr": 0.0001,
+        "l2": 1e-06,
+        "emb_size": 64,
+        "signature_size": 128,
+        "max_hop": 2,
+        "max_way": 2,
+        "include_item_side": 0,
+        "include_user_side": 1,
+        "batch_size": 256
+      },
+      "source_filename": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=0__include_user_side=1__batch_size=256.pt",
+      "sha256": "b597730f02a7ec7b40c8cb1de324bbb8276cb02ff72e267e2332f4a82516d373"
+    },
+    {
+      "file": "review/checkpoints/Grocery_and_Gourmet_Food_way3.pt",
+      "config": {
+        "model_name": "BidirectionalJaccard",
+        "dataset": "Grocery_and_Gourmet_Food",
+        "random_seed": "0",
+        "lr": 0.0001,
+        "l2": 1e-06,
+        "emb_size": 64,
+        "signature_size": 128,
+        "max_hop": 2,
+        "max_way": 3,
+        "include_item_side": 1,
+        "include_user_side": 1,
+        "batch_size": 256
+      },
+      "source_filename": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=3__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "sha256": "00efc836e47ecf9df90d9d8460cd76db9d3c1f56b236aa79c2c65e854eb16c15"
+    },
+    {
+      "file": "review/checkpoints/ML_1MTOPK_bprmf_ml1m.pt",
+      "config": {
+        "model_name": "BPRMF",
+        "dataset": "ML_1MTOPK",
+        "random_seed": "0",
+        "lr": 0.001,
+        "l2": 1e-06,
+        "emb_size": 64,
+        "batch_size": 256
+      },
+      "source_filename": "BPRMF__ML_1MTOPK__0__lr=0.001__l2=1e-06__emb_size=64__batch_size=256.pt",
+      "sha256": "0405a940dbd19f264649bc92cf09ef6b02cb555ea29a3f5c9d88a78aeb415458"
+    },
+    {
+      "file": "review/checkpoints/ML_1MTOPK_hop1_ml1m.pt",
+      "config": {
+        "model_name": "BidirectionalJaccard",
+        "dataset": "ML_1MTOPK",
+        "random_seed": "0",
+        "lr": 0.0001,
+        "l2": 1e-06,
+        "emb_size": 64,
+        "signature_size": 128,
+        "max_hop": 1,
+        "max_way": 2,
+        "include_item_side": 1,
+        "include_user_side": 1,
+        "batch_size": 256
+      },
+      "source_filename": "BidirectionalJaccard__ML_1MTOPK__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=1__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "sha256": "a9ed99eeb290554ef94a985ea4507749f6bd4aedcc82619b0ec20b316bee94e7"
+    },
+    {
+      "file": "review/checkpoints/ML_1MTOPK_lightgcn_ml1m.pt",
+      "config": {
+        "model_name": "LightGCN",
+        "dataset": "ML_1MTOPK",
+        "random_seed": "0",
+        "lr": 0.001,
+        "l2": 1e-08,
+        "emb_size": 64,
+        "n_layers": 3,
+        "batch_size": 256
+      },
+      "source_filename": "LightGCN__ML_1MTOPK__0__lr=0.001__l2=1e-08__emb_size=64__n_layers=3__batch_size=256.pt",
+      "sha256": "781fbe07e6e203602c61b79648b78238c5c18ccb44f941b171b4f49e3c2f4a28"
+    },
+    {
+      "file": "review/checkpoints/ML_1MTOPK_lr3e5_ml1m.pt",
+      "config": {
+        "model_name": "BidirectionalJaccard",
+        "dataset": "ML_1MTOPK",
+        "random_seed": "0",
+        "lr": 3e-05,
+        "l2": 1e-06,
+        "emb_size": 64,
+        "signature_size": 128,
+        "max_hop": 2,
+        "max_way": 2,
+        "include_item_side": 1,
+        "include_user_side": 1,
+        "batch_size": 256
+      },
+      "source_filename": "BidirectionalJaccard__ML_1MTOPK__0__lr=3e-05__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "sha256": "f66bb1977b052d88410c4c2f32f3e1d67050900043884cc65081a3fa8ca287c5"
+    },
+    {
+      "file": "review/checkpoints/ML_1MTOPK_seed1_ml1m.pt",
+      "config": {
+        "model_name": "BidirectionalJaccard",
+        "dataset": "ML_1MTOPK",
+        "random_seed": "1",
+        "lr": 0.0001,
+        "l2": 1e-06,
+        "emb_size": 64,
+        "signature_size": 128,
+        "max_hop": 2,
+        "max_way": 2,
+        "include_item_side": 1,
+        "include_user_side": 1,
+        "batch_size": 256
+      },
+      "source_filename": "BidirectionalJaccard__ML_1MTOPK__1__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "sha256": "2f3bf6edc059dcab035c28614520a0e123753a1d44080304296238653c63a026"
+    },
+    {
+      "file": "review/checkpoints/ML_1MTOPK_seed2_ml1m.pt",
+      "config": {
+        "model_name": "BidirectionalJaccard",
+        "dataset": "ML_1MTOPK",
+        "random_seed": "2",
+        "lr": 0.0001,
+        "l2": 1e-06,
+        "emb_size": 64,
+        "signature_size": 128,
+        "max_hop": 2,
+        "max_way": 2,
+        "include_item_side": 1,
+        "include_user_side": 1,
+        "batch_size": 256
+      },
+      "source_filename": "BidirectionalJaccard__ML_1MTOPK__2__lr=0.0001__l2=1e-06__emb_size=64__signature_size=128__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+      "sha256": "85b8213deaae5e655472b8685b19ae40524b26c31b57a632b70bee14d9255124"
+    }
+  ],
+  "missing_historical": [
+    "tie_aware_ML_1MTOPK_main2hop_ml1m.json"
+  ],
+  "new_runs": [
+    {
+      "file": "review/checkpoints/Grocery_and_Gourmet_Food_retrained_seed0.pt",
+      "config": {
+        "model_name": "BidirectionalJaccard",
+        "dataset": "Grocery_and_Gourmet_Food",
+        "random_seed": "0",
+        "lr": 0.0001,
+        "l2": 1e-06,
+        "emb_size": 64,
+        "batch_size": 256,
+        "signature_size": 128,
+        "max_hop": 2,
+        "max_way": 2,
+        "include_item_side": 1,
+        "include_user_side": 1,
+        "mlp_hidden": [
+          64,
+          32
+        ]
+      },
+      "sha256": "89ea61cf6c4ffd32a4c6d6d95a3e6201c6d8cf56ee8390c3ff6f6866cbba9aff",
+      "source": "runs/20261229_005725_479092_BidirectionalJaccard/best.pt"
+    }
+  ]
+}

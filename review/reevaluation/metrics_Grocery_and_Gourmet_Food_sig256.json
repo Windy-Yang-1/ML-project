@@ -1,0 +1,73 @@
+{
+  "n_instances": 14681,
+  "mean_tie_group": 1.1166133097200464,
+  "frac_with_ties": 0.03698658129555207,
+  "max_tie_group": 79,
+  "frac_opt_rank_le5": 0.32565901505347045,
+  "HR@5": {
+    "pessimistic": 0.32565901505347045,
+    "expected": 0.32565901505347045,
+    "optimistic": 0.32565901505347045
+  },
+  "NDCG@5": {
+    "pessimistic": 0.21782851390502445,
+    "expected": 0.2178344655944329,
+    "optimistic": 0.21784041728384132
+  },
+  "HR@10": {
+    "pessimistic": 0.443362168789592,
+    "expected": 0.443362168789592,
+    "optimistic": 0.443362168789592
+  },
+  "NDCG@10": {
+    "pessimistic": 0.25600024005088307,
+    "expected": 0.2560061917402915,
+    "optimistic": 0.2560121434296999
+  },
+  "HR@20": {
+    "pessimistic": 0.5552074109393094,
+    "expected": 0.5552074109393094,
+    "optimistic": 0.5552074109393094
+  },
+  "NDCG@20": {
+    "pessimistic": 0.2841256338609186,
+    "expected": 0.2841322552893134,
+    "optimistic": 0.2841388767177081
+  },
+  "HR@50": {
+    "pessimistic": 0.7594169334513998,
+    "expected": 0.7595625990858269,
+    "optimistic": 0.7597575097064233
+  },
+  "NDCG@50": {
+    "pessimistic": 0.3244486095256189,
+    "expected": 0.32448601593180393,
+    "optimistic": 0.32453456378267415
+  },
+  "config": {
+    "model_name": "BidirectionalJaccard",
+    "dataset": "Grocery_and_Gourmet_Food",
+    "random_seed": "0",
+    "lr": 0.0001,
+    "l2": 1e-06,
+    "emb_size": 64,
+    "signature_size": 256,
+    "max_hop": 2,
+    "max_way": 2,
+    "include_item_side": 1,
+    "include_user_side": 1,
+    "batch_size": 256
+  },
+  "candidate_count": 100,
+  "source_checkpoint": "BidirectionalJaccard__Grocery_and_Gourmet_Food__0__lr=0.0001__l2=1e-06__emb_size=64__signature_size=256__max_hop=2__max_way=2__include_item_side=1__include_user_side=1__batch_size=256.pt",
+  "source_sha256": "cbff6f1f1bcd0bbedd6aeec898e5f0e5b3b3e2cf1ec37f12c0d394eff27622e4",
+  "scalar_feature_pairs_checked": 500,
+  "seconds": 95.96726679999847,
+  "historical_comparisons": [
+    {
+      "file": "tie_aware_Grocery_and_Gourmet_Food_sig256.json",
+      "max_metric_difference": 5.551115123125783e-17,
+      "matches_to_4_decimals": true
+    }
+  ]
+}

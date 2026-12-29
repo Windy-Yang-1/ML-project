@@ -1,0 +1,8 @@
+{
+  "dataset": "ML_1MTOPK",
+  "training_pairs": 128,
+  "exact_feature_equality": true,
+  "original_seconds": 0.8956504999987374,
+  "optimized_seconds": 0.542253299998265,
+  "speedup": 1.651719777457515
+}

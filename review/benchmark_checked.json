@@ -1,0 +1,124 @@
+{
+  "dataset": "Grocery_and_Gourmet_Food",
+  "n_pairs": 150,
+  "hop": 1,
+  "side": "item",
+  "sampling": "test rows, pandas sample random_state=0",
+  "repeats": 7,
+  "statistic": "median",
+  "scope": "One requested way only; includes signature-array gathering; excludes signature precomputation.",
+  "pair_cost": [
+    {
+      "method": "exact",
+      "signature_size": null,
+      "way": 2,
+      "us_per_pair": 42.706666669497885,
+      "mean_combinations": 8.84
+    },
+    {
+      "method": "exact",
+      "signature_size": null,
+      "way": 3,
+      "us_per_pair": 750.9253333167484,
+      "mean_combinations": 130.04666666666665
+    },
+    {
+      "method": "MinHash",
+      "signature_size": 32,
+      "way": 2,
+      "us_per_pair": 14.988666662247851
+    },
+    {
+      "method": "MinHash",
+      "signature_size": 32,
+      "way": 3,
+      "us_per_pair": 17.704000007749226
+    },
+    {
+      "method": "MinHash",
+      "signature_size": 64,
+      "way": 2,
+      "us_per_pair": 15.577999996215414
+    },
+    {
+      "method": "MinHash",
+      "signature_size": 64,
+      "way": 3,
+      "us_per_pair": 19.307333350297995
+    },
+    {
+      "method": "MinHash",
+      "signature_size": 128,
+      "way": 2,
+      "us_per_pair": 18.927333342920367
+    },
+    {
+      "method": "MinHash",
+      "signature_size": 128,
+      "way": 3,
+      "us_per_pair": 19.697999984297592
+    },
+    {
+      "method": "MinHash",
+      "signature_size": 256,
+      "way": 2,
+      "us_per_pair": 20.23733332559156
+    },
+    {
+      "method": "MinHash",
+      "signature_size": 256,
+      "way": 3,
+      "us_per_pair": 22.480666666524485
+    }
+  ],
+  "accuracy": [
+    {
+      "signature_size": 32,
+      "way": 2,
+      "mae": 0.0028549661367673488,
+      "correlation": 0.8967204151324696
+    },
+    {
+      "signature_size": 32,
+      "way": 3,
+      "mae": 0.0003800366431848617,
+      "correlation": 0.7373509102484523
+    },
+    {
+      "signature_size": 64,
+      "way": 2,
+      "mae": 0.0024486225369804906,
+      "correlation": 0.9479676145491633
+    },
+    {
+      "signature_size": 64,
+      "way": 3,
+      "mae": 0.0003606616913418913,
+      "correlation": 0.7773128834946277
+    },
+    {
+      "signature_size": 128,
+      "way": 2,
+      "mae": 0.0018247390571181092,
+      "correlation": 0.9589235924078643
+    },
+    {
+      "signature_size": 128,
+      "way": 3,
+      "mae": 0.00030078890362927093,
+      "correlation": 0.8417865348290515
+    },
+    {
+      "signature_size": 256,
+      "way": 2,
+      "mae": 0.0014128241837224598,
+      "correlation": 0.9698387187468513
+    },
+    {
+      "signature_size": 256,
+      "way": 3,
+      "mae": 0.00015778389362400896,
+      "correlation": 0.9487717048925814
+    }
+  ]
+}
