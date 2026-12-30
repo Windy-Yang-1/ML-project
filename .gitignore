@@ -32,3 +32,21 @@ data/MovieLens_1M/ml-1m/
 .venv/
 review/pdf_preview/
 review/manual_check/
+
+# Course report is submitted separately from the public code repository.
+/FINAL_REPORT.md
+/REPORT_OUTLINE.md
+/output/pdf/
+/requirements-report.txt
+/review/report_template.md
+/review/report_stats.json
+/review/pdf_validation.json
+/review/build_report.py
+/review/build_final_fast.py
+/review/render_report.py
+/review/复核说明.md
+
+# Training runs and prepared datasets remain local.
+/runs/
+/data/Grocery_and_Gourmet_Food/*.csv
+/data/ML_1MTOPK/*.csv
