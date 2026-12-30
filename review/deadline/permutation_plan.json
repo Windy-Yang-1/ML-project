@@ -1,0 +1,30 @@
+{
+  "declared_local": "2026-12-30T14:33:31.442766+08:00",
+  "common": {
+    "epochs": 6,
+    "early_stop": 0,
+    "emb_size": 8,
+    "lr": 0.01,
+    "batch_size": 64,
+    "main_metric": "NDCG@20",
+    "seed": 0
+  },
+  "jobs": [
+    {
+      "run_id": "deadline_amazon_permutation_extended_s0",
+      "dataset": "Grocery_and_Gourmet_Food",
+      "hop": 2,
+      "way": 3,
+      "signature": 256,
+      "hash_family": "permutation"
+    },
+    {
+      "run_id": "deadline_amazon_permutation_naive_s0",
+      "dataset": "Grocery_and_Gourmet_Food",
+      "hop": 1,
+      "way": 2,
+      "signature": 256,
+      "hash_family": "permutation"
+    }
+  ]
+}

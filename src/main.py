@@ -33,6 +33,7 @@ def parse_global_args(parser):
 						help='To train the model or not.')
 	parser.add_argument('--test_before_training', type=int, default=1,
 						help='Whether to evaluate the test set before training (0 for new fixed-protocol runs).')
+	parser.add_argument('--final_test_evaluation', type=int, default=1)
 	parser.add_argument('--save_final_results', type=int, default=1,
 						help='To save the final validation and test results or not.')
 	parser.add_argument('--regenerate', type=int, default=0,
@@ -91,10 +92,12 @@ def main():
 		runner.train(data_dict)
 
 	# Evaluate final results
-	eval_res = runner.print_res(data_dict['dev'])
-	logging.info(os.linesep + 'Dev  After Training: ' + eval_res)
-	eval_res = runner.print_res(data_dict['test'])
-	logging.info(os.linesep + 'Test After Training: ' + eval_res)
+	if len(data_dict['dev']):
+		eval_res = runner.print_res(data_dict['dev'])
+		logging.info(os.linesep + 'Dev  After Training: ' + eval_res)
+	if args.final_test_evaluation:
+		eval_res = runner.print_res(data_dict['test'])
+		logging.info(os.linesep + 'Test After Training: ' + eval_res)
 	if args.save_final_results==1: # save the prediction results
 		save_rec_results(data_dict['dev'], runner, 100)
 		save_rec_results(data_dict['test'], runner, 100)

@@ -11,11 +11,11 @@ from models.general.BidirectionalJaccard import BidirectionalJaccard
 from fast_evaluation import evaluation_features
 from tie_aware_eval import tie_metrics
 
-def model_for(edges,hop=2,way=3):
+def model_for(edges,hop=2,way=3,hash_family='affine',compact_signatures=0,cache_training_negatives=1):
     corpus=SimpleNamespace(n_users=6,n_items=7,train_clicked_set=edges)
     args=SimpleNamespace(device=torch.device('cpu'),model_path='',buffer=0,num_neg=1,
         dropout=0.,test_all=0,emb_size=4,signature_size=32,max_hop=hop,max_way=way,
-        mlp_hidden=[],include_item_side=1,include_user_side=1)
+        mlp_hidden=[],include_item_side=1,include_user_side=1,hash_family=hash_family,compact_signatures=compact_signatures,cache_training_negatives=cache_training_negatives)
     return BidirectionalJaccard(args,corpus)
 
 class ReviewValidationTests(unittest.TestCase):

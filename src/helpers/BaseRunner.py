@@ -21,6 +21,9 @@ class BaseRunner(object):
 	def parse_runner_args(parser):
 		parser.add_argument('--epoch', type=int, default=200,
 							help='Number of epochs.')
+		parser.add_argument('--train_seconds', type=int, default=0,
+							help='Optional training wall-time budget; zero disables it.')
+		parser.add_argument('--selection_mode', choices=['validation','last'], default='validation')
 		parser.add_argument('--check_epoch', type=int, default=1,
 							help='Check some tensors every check_epoch.')
 		parser.add_argument('--test_epoch', type=int, default=-1,
@@ -83,6 +86,9 @@ class BaseRunner(object):
 	def __init__(self, args):
 		self.train_models = args.train
 		self.epoch = args.epoch
+		self.train_seconds = getattr(args, 'train_seconds', 0)
+		self.selection_mode = getattr(args, 'selection_mode', 'validation')
+		self.train_deadline = None
 		self.check_epoch = args.check_epoch
 		self.test_epoch = args.test_epoch
 		self.early_stop = args.early_stop
@@ -125,6 +131,11 @@ class BaseRunner(object):
 			return 0
 		state = torch.load(path, map_location='cpu', weights_only=False)
 		model.load_state_dict(state['model'])
+		best_state = state.get('best_model_state')
+		if best_state is not None and getattr(model, 'model_path', ''):
+			utils.check_dir(model.model_path)
+			torch.save(best_state, model.model_path + '.resume.tmp')
+			os.replace(model.model_path + '.resume.tmp', model.model_path)
 		if model.optimizer is None:
 			model.optimizer = self._build_optimizer(model)
 		if state.get('optimizer') is not None:
@@ -142,6 +153,7 @@ class BaseRunner(object):
 
 	def _save_resume_state(self, path, model, epoch_done, main_metric_results, dev_results):
 		state = {
+			'format_version': 2,
 			'epoch': epoch_done,
 			'model': model.state_dict(),
 			'optimizer': model.optimizer.state_dict() if model.optimizer is not None else None,
@@ -151,6 +163,9 @@ class BaseRunner(object):
 			'numpy_rng': np.random.get_state(),
 			'py_rng': random.getstate(),
 		}
+		best_path = getattr(model, 'model_path', '')
+		if best_path and os.path.exists(best_path):
+			state['best_model_state'] = torch.load(best_path, map_location='cpu', weights_only=True)
 		utils.check_dir(path)
 		tmp_path = path + '.tmp'
 		torch.save(state, tmp_path)
@@ -161,6 +176,7 @@ class BaseRunner(object):
 		model = data_dict['train'].model
 		main_metric_results, dev_results = list(), list()
 		self._check_time(start=True)
+		self.train_deadline = time() + self.train_seconds if self.train_seconds > 0 else None
 		start_epoch, resume_file = 0, ''
 		if self.resume_dir:
 			resume_file = os.path.join(self.resume_dir, 'state.pt')
@@ -182,13 +198,18 @@ class BaseRunner(object):
 					utils.check(model.check_list)
 
 				# Record dev results
-				dev_result = self.evaluate(data_dict['dev'], [self.main_topk], self.metrics)
+				if self.selection_mode == 'last':
+					dev_result = {self.main_metric: float(epoch + 1)}
+				else:
+					dev_result = self.evaluate(data_dict['dev'], [self.main_topk], self.metrics)
 				dev_results.append(dev_result)
 				main_metric_results.append(dev_result[self.main_metric])
 				logging_str = 'Epoch {:<5} loss={:<.4f} [{:<3.1f} s]	dev=({})'.format(
 					epoch + 1, loss, training_time, utils.format_metric(dev_result))
 
 				# Test
+				if self.selection_mode == 'last':
+					logging_str = logging_str.replace('dev=', 'fixed_epoch_counter=')
 				if self.test_epoch > 0 and epoch % self.test_epoch  == 0:
 					test_result = self.evaluate(data_dict['test'], self.topk[:1], self.metrics)
 					logging_str += ' test=({})'.format(utils.format_metric(test_result))
@@ -210,6 +231,10 @@ class BaseRunner(object):
 					logging.info("Early stop at %d based on dev result." % (epoch + 1))
 					break
 
+		except TimeoutError:
+			logging.info('TRAIN_TIME_BUDGET_REACHED: discard incomplete epoch and use the best completed epoch.')
+			if not main_metric_results:
+				raise
 		except KeyboardInterrupt:
 			logging.info("Early stop manually")
 			exit_here = input("Exit completely without evaluation? (y/n) (default n):")
@@ -218,9 +243,12 @@ class BaseRunner(object):
 				exit(1)
 
 		# Find the best dev result across iterations
-		best_epoch = main_metric_results.index(max(main_metric_results))
-		logging.info(os.linesep + "Best Iter(dev)={:>5}\t dev=({}) [{:<.1f} s] ".format(
-			best_epoch + 1, utils.format_metric(dev_results[best_epoch]), self.time[1] - self.time[0]))
+		best_epoch = len(main_metric_results) - 1 - main_metric_results[::-1].index(max(main_metric_results))
+		if self.selection_mode == 'last':
+			logging.info('Final Iter(fixed)={} (no validation or test-based selection)'.format(best_epoch + 1))
+		else:
+			logging.info(os.linesep + "Best Iter(dev)={:>5}\t dev=({}) [{:<.1f} s] ".format(
+				best_epoch + 1, utils.format_metric(dev_results[best_epoch]), self.time[1] - self.time[0]))
 		model.load_model()
 
 	def fit(self, dataset: BaseModel.Dataset, epoch=-1) -> float:
@@ -234,6 +262,8 @@ class BaseRunner(object):
 		dl = DataLoader(dataset, batch_size=self.batch_size, shuffle=True, num_workers=self.num_workers,
 						collate_fn=dataset.collate_batch, pin_memory=self.pin_memory)
 		for batch in tqdm(dl, leave=False, desc='Epoch {:<3}'.format(epoch), ncols=100, mininterval=1):
+			if self.train_deadline is not None and time() >= self.train_deadline:
+				raise TimeoutError('Training time budget reached')
 			batch = utils.batch_to_gpu(batch, model.device)
 
 			# randomly shuffle the items to avoid models remembering the first item being the target

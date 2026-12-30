@@ -1,0 +1,19 @@
+{
+  "created_local": "2026-12-30T14:20:00+08:00",
+  "training_cutoff_local": "2026-12-30T22:00:00+08:00",
+  "submission_deadline_local": "2026-12-30T23:59:00+08:00",
+  "purpose": "Predeclared paper-parameter alignment on course datasets; not original-dataset strict replication.",
+  "common": {"epochs": 6, "early_stop": 0, "emb_size": 8, "lr": 0.01, "batch_size": 64, "main_metric": "NDCG@20", "seed": 0},
+  "jobs": [
+    {"run_id": "deadline_amazon_extended_s0", "dataset": "Grocery_and_Gourmet_Food", "hop": 2, "way": 3, "signature": 256},
+    {"run_id": "deadline_amazon_naive_s0", "dataset": "Grocery_and_Gourmet_Food", "hop": 1, "way": 2, "signature": 256},
+    {"run_id": "deadline_ml1m_naive_s0", "dataset": "ML_1MTOPK", "hop": 1, "way": 2, "signature": 128},
+    {"run_id": "deadline_ml1m_extended_s0", "dataset": "ML_1MTOPK", "hop": 2, "way": 3, "signature": 128}
+  ],
+  "scope_notes": [
+    "The paper has no MovieLens configuration. Common training parameters are transferred; MovieLens L/P/K are predeclared probes.",
+    "Only validation NDCG@20 selects weights; test metrics are not used to alter configurations.",
+    "Fixed-budget comparisons changing both L and P test the combined extension, not isolated hop causality.",
+    "If a time limit interrupts an epoch, it is discarded and completed-epoch counts are reported."
+  ]
+}

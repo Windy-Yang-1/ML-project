@@ -1,0 +1,14 @@
+{
+  "created_local": "2026-12-30T14:57:37.872255+08:00",
+  "cutoff_local": "2026-12-30T22:15:00+08:00",
+  "cohort_expansion": "Every original test user, conditional only on projected runtime and RAM availability.",
+  "amazon_models": [
+    "POP",
+    "exact Jaccard",
+    "retained BPRMF",
+    "retained LightGCN",
+    "permutation extended seed0",
+    "permutation naive seed0"
+  ],
+  "gowalla_model": "Original source extended seed0; full test users if 512-user timing projects within remaining time."
+}

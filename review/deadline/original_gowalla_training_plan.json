@@ -1,0 +1,22 @@
+{
+  "declared_local": "2026-12-30T14:46:33.439715+08:00",
+  "config": {
+    "dataset": "Gowalla_BIGCF",
+    "epochs": 6,
+    "early_stop": 0,
+    "emb_size": 8,
+    "batch_size": 64,
+    "lr": 0.01,
+    "hop": 2,
+    "way": 4,
+    "signature": 256,
+    "hash_family": "permutation",
+    "compact_signatures": 1,
+    "cache_training_negatives": 0,
+    "selection_mode": "last",
+    "final_test_evaluation": 0,
+    "seed": 0,
+    "run_id": "deadline_gowalla_original_extended_s0"
+  },
+  "scope": "Original source train/test preserved; fixed epochs because author validation split not supplied; full-catalog test on frozen 512-user subset."
+}

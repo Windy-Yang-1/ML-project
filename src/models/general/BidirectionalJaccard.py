@@ -27,6 +27,10 @@ class BidirectionalJaccard(GeneralModel):
 							help='Size of trainable user embeddings.')
 		parser.add_argument('--signature_size', type=int, default=32,
 							help='Number of independent MinHash permutations.')
+		parser.add_argument('--hash_family', choices=['affine', 'permutation'], default='affine',
+							help='Legacy affine hashes or explicit independent random permutations.')
+		parser.add_argument('--compact_signatures', type=int, default=0)
+		parser.add_argument('--cache_training_negatives', type=int, default=1)
 		parser.add_argument('--max_hop', type=int, default=2,
 							help='Maximum neighborhood hop.')
 		parser.add_argument('--max_way', type=int, default=3,
@@ -44,6 +48,9 @@ class BidirectionalJaccard(GeneralModel):
 		super().__init__(args, corpus)
 		self.emb_size = args.emb_size
 		self.signature_size = args.signature_size
+		self.hash_family = getattr(args, 'hash_family', 'affine')
+		self.compact_signatures = bool(getattr(args, 'compact_signatures', 0))
+		self.cache_training_negatives = bool(getattr(args, 'cache_training_negatives', 1))
 		self.max_hop = args.max_hop
 		self.max_way = args.max_way
 		self.mlp_hidden = args.mlp_hidden
@@ -67,6 +74,12 @@ class BidirectionalJaccard(GeneralModel):
 		self._hash_coefficients = rng.integers(
 			1, self._hash_prime, size=(2, self.signature_size), dtype=np.int64
 		)
+		if self.hash_family == 'permutation':
+			permutation_rng = np.random.default_rng(2026)
+			self._hash_permutations = np.column_stack([
+				permutation_rng.permutation(self._base_universe)
+				for _ in range(self.signature_size)
+			])
 		(
 			self.item_signatures,
 			self.user_signatures,
@@ -102,6 +115,8 @@ class BidirectionalJaccard(GeneralModel):
 		node_ids = np.asarray(list(node_ids), dtype=np.int64)
 		if len(node_ids) == 0:
 			return np.empty((0, self.signature_size), dtype=np.int64)
+		if getattr(self, 'hash_family', 'affine') == 'permutation':
+			return self._hash_permutations[node_ids]
 		hashes = (
 			self._hash_coefficients[0][:, None] * node_ids[None, :]
 			+ self._hash_coefficients[1][:, None]
@@ -112,6 +127,8 @@ class BidirectionalJaccard(GeneralModel):
 		neighbor_ids = np.asarray(list(neighbor_ids), dtype=np.int64)
 		if len(neighbor_ids) == 0:
 			empty = np.full(self.signature_size, empty_value, dtype=np.int64)
+			if getattr(self, 'compact_signatures', False):
+				return empty.astype(np.uint32), empty.astype(np.uint32), np.full(self.signature_size, -1, dtype=np.int32)
 			return empty, empty.copy(), np.full(self.signature_size, -1, dtype=np.int64)
 
 		minimum_indices = values.argmin(axis=0)
@@ -121,8 +138,10 @@ class BidirectionalJaccard(GeneralModel):
 			second = np.full(self.signature_size, empty_value, dtype=np.int64)
 		else:
 			without_minimum = values.copy()
-			without_minimum[minimum_indices, np.arange(self.signature_size)] = np.iinfo(np.int64).max
+			without_minimum[minimum_indices, np.arange(self.signature_size)] = np.iinfo(values.dtype).max
 			second = without_minimum.min(axis=0)
+		if getattr(self, 'compact_signatures', False):
+			return minimum.astype(np.uint32), second.astype(np.uint32), argmin_ids.astype(np.int32)
 		return minimum, second, argmin_ids
 
 	def _build_signatures(self):
@@ -401,6 +420,9 @@ class BidirectionalJaccard(GeneralModel):
 
 			for candidate_index, iid in enumerate(item_ids[batch_index]):
 				iid = int(iid)
+				if is_training and iid != target_item_id and not self.cache_training_negatives:
+					features[batch_index, candidate_index] = self._pair_features(uid, iid, history, edge_context)
+					continue
 				cache_key = (
 					('train', uid, target_item_id, iid) if is_training
 					else ('eval', uid, iid)

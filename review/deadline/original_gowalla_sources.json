@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/BlueGhostYi/BIGCF/main/data/gowalla/train.pkl",
+    "sha256": "c57443834d2fda61e17fd50d7984c4a9105eee99d03270febfa93fed00bc606b",
+    "bytes": 18759202
+  },
+  {
+    "url": "https://raw.githubusercontent.com/BlueGhostYi/BIGCF/main/data/gowalla/test.pkl",
+    "sha256": "734a50e2c3b7dfc5b43ab02c1daaf8b8f4bdcf01eded1fd4b8e83e875a2a0d3b",
+    "bytes": 2084722
+  }
+]

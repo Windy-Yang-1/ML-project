@@ -8,6 +8,8 @@
 
 ## 先看这些文件
 
+最终报告已补充三次完成的论文参数对齐训练、课程数据全库排序复验，以及论文引用来源的 Gowalla 精确一阶基线核验。尚未完成的训练不计入结果。证据汇总见 `review/deadline/summary.json`；最终报告重建入口为 `python review/build_final_fast.py`，随后执行 `python review/render_report.py`。
+
 - `FINAL_REPORT.md`：可编辑报告，已按作业要求整理。
 - `output/pdf/课程大作业报告_复核版.pdf`：排版后的报告预览。
 - `review/复核说明.md`：修改内容、证据、遗留限制和提交前事项。
@@ -89,4 +91,4 @@ python -m unittest discover -s tests -v
 
 交接原报告、上游 README 等备份在 `review/archive/`。保留 ReChorus 的 MIT 许可证，上游说明见 `docs/README_UPSTREAM.md`。
 
-提交前填写报告中的组号、姓名、真实分工和 GitHub/Gitee 地址，上传你们的代码仓库，并把真实链接填入报告后重新导出 PDF。压缩包按课程要求命名为 `期末作业-小组编号(…)-姓名一-姓名二.zip`。
+报告已填写第8组、两位成员姓名学号和仓库链接。提交前核对分工安排符合实际，并同步最新版代码。正式压缩包名为 `期末作业-小组编号(8)-杨雯迪-陈诺瑶.zip`，含报告和代码；数据、权重与日志留作独立实验备份。
