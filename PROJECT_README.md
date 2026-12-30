@@ -1,3 +1,3 @@
 # 复现入口
 
-请以 [README.md](README.md) 为当前使用说明。旧说明保存在 `review/archive/PROJECT_README.md`。
+环境安装、数据准备、运行命令及评测口径见 [README.md](README.md)。完整报告见 [FINAL_REPORT.md](FINAL_REPORT.md)。

@@ -31,7 +31,7 @@ def main():
     boot=read('review/cluster_bootstrap.json')
     benchmark=read('review/benchmark_checked.json')
     rows=[]
-    plans=[(A,'Amazon',[( 'pop','POP'),('bprmf_amazon','BPRMF'),('lightgcn_amazon','LightGCN'),('hop1','BJ 一跳'),('retrained_seed0','BJ 两跳，补跑 seed 0')]),
+    plans=[(A,'Amazon',[( 'pop','POP'),('bprmf_amazon','BPRMF'),('lightgcn_amazon','LightGCN'),('hop1','BJ 一跳'),('retrained_seed0','BJ 两跳 seed 0')]),
            (M,'ML-1M',[('pop','POP'),('bprmf_ml1m','BPRMF'),('lightgcn_ml1m','LightGCN'),('hop1_ml1m','BJ 一跳'),('seed1_ml1m','BJ 两跳 seed 1'),('seed2_ml1m','BJ 两跳 seed 2'),('lr3e5_ml1m','BJ 两跳 lr=0.00003')])]
     for dataset,label,models in plans:
         for tag,model in models:
@@ -44,7 +44,7 @@ def main():
         comp=boot[dataset][tag]['vs'][ref]
         ci_rows.append([label,ref_label,ci(comp['HR@5_exp']),ci(comp['NDCG@5_exp'])])
     ablation=[]
-    for tag,label in [('hop1','一跳、双侧'),('item_only','两跳、仅商品侧'),('user_only','两跳、仅用户侧'),('retrained_seed0','两跳、双侧，补跑'),('sig256','两跳、签名256'),('way3','两跳、三路'),('ext12','延长训练，历史最佳权重')]:
+    for tag,label in [('hop1','一跳、双侧'),('item_only','两跳、仅商品侧'),('user_only','两跳、仅用户侧'),('retrained_seed0','两跳、双侧'),('sig256','两跳、签名256'),('way3','两跳、三路'),('ext12','延长训练，历史最佳权重')]:
         data=metric(A,tag)
         ablation.append([label,f"{data['HR@5']['expected']:.4f}",f"{data['NDCG@5']['expected']:.4f}"])
     ah=boot[A]['retrained_seed0']['vs']['hop1']['HR@5_exp']
@@ -80,7 +80,7 @@ def main():
     out=ROOT/'figures'
     out.mkdir(exist_ok=True)
     fig,axes=plt.subplots(1,2,figsize=(11,4.4),layout='constrained')
-    chartplans=[(A,'Amazon Grocery',[('pop','POP'),('hop1','BJ 1-hop'),('retrained_seed0','BJ 2-hop new'),('lightgcn_amazon','LightGCN'),('bprmf_amazon','BPRMF')]),
+    chartplans=[(A,'Amazon Grocery',[('pop','POP'),('hop1','BJ 1-hop'),('retrained_seed0','BJ 2-hop seed 0'),('lightgcn_amazon','LightGCN'),('bprmf_amazon','BPRMF')]),
                 (M,'MovieLens-1M',[('pop','POP'),('hop1_ml1m','BJ 1-hop'),('seed1_ml1m','BJ 2-hop seed 1'),('seed2_ml1m','BJ 2-hop seed 2'),('lightgcn_ml1m','LightGCN'),('bprmf_ml1m','BPRMF')])]
     for ax,(dataset,title,items) in zip(axes,chartplans):
         vals=[metric(dataset,tag)['HR@5']['expected'] for tag,_ in items]

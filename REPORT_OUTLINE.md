@@ -1,3 +1,3 @@
 # 当前报告结构
 
-以 [FINAL_REPORT.md](FINAL_REPORT.md) 为准：背景、方法、数据协议、结果与统计复核、可复现性、结论与真实分工、参考文献。旧大纲保存在 `review/archive/REPORT_OUTLINE.md`。
+正式正文见 [FINAL_REPORT.md](FINAL_REPORT.md)，依次包括背景与目标、建模原理与实现、实验协议、主结果与消融、参数对齐与全库排序、同源数据基线核验、局限、结论与分工、参考文献。

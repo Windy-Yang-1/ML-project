@@ -25,7 +25,7 @@ def main():
     pdfmetrics.registerFontFamily('Song',normal='Song',bold='Hei',italic='Song',boldItalic='Hei')
     out=ROOT/'output/pdf'
     out.mkdir(parents=True,exist_ok=True)
-    output=out/'课程大作业报告_复核版.pdf'
+    output=out/'课程大作业报告_第8组.pdf'
     width=A4[0]-88
     base=ParagraphStyle('Body',fontName='Song',fontSize=10.3,leading=17.2,spaceAfter=7,wordWrap='CJK',allowWidows=0,allowOrphans=0)
     styles={1:ParagraphStyle('Title',parent=base,fontName='Hei',fontSize=20,leading=28,spaceAfter=18),
@@ -38,6 +38,7 @@ def main():
         text=escape(text)
         text=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',text)
         text=re.sub(r'`([^`]+)`',r'\1',text)
+        text=re.sub(r'https?://[^\s<>，。；）]+',lambda m: '<link href="'+m[0]+'" color="#17637b">'+m[0]+'</link>',text)
         return text
     def equation(text):
         text=text.replace(r'\mathcal L',r'\mathcal{L}').rstrip('.')
@@ -99,6 +100,8 @@ def main():
                 widths=[width*.17,width*.11,width*.36,width*.36]
             elif count==5:
                 widths=[width*.20,width*.25,width*.17,width*.17,width*.21]
+            elif count==4 and rows[0][0]=='范围':
+                widths=[width*.26,width*.34,width*.20,width*.20]
             elif count==4:
                 widths=[width*.14,width*.46,width*.20,width*.20]
             elif count==3:
@@ -115,7 +118,7 @@ def main():
                 ('LEFTPADDING',(0,0),(-1,-1),6),('RIGHTPADDING',(0,0),(-1,-1),6),
                 ('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),5),
                 ('LINEBELOW',(0,-1),(-1,-1),.4,colors.HexColor('#9ca3af'))]))
-            story.extend([table,Spacer(1,10)])
+            story.extend([KeepTogether([table]) if len(rows)<=5 else table,Spacer(1,10)])
             continue
         paragraph=[line]
         while index+1<len(lines) and lines[index+1].strip() and not re.match(r'^(#|\||!\[|\\\[)',lines[index+1].strip()):
@@ -134,7 +137,7 @@ def main():
         canvas.drawRightString(A4[0]-44,23,str(doc.page))
         canvas.restoreState()
     doc=SimpleDocTemplate(str(output),pagesize=A4,rightMargin=44,leftMargin=44,topMargin=42,bottomMargin=49,
-        title='双向多阶相似度推荐：论文复现与评测复核',author='杨雯迪（24334153）、陈诺瑶（24334015）')
+        title='基于 ReChorus 的双向多阶相似度推荐复现与分析',author='杨雯迪（24334153）、陈诺瑶（24334015）')
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
     import pymupdf
     pdf=pymupdf.open(output)

@@ -1,94 +1,134 @@
-# 相似度协同过滤课程大作业（复核版）
+# 双向多阶相似度推荐复现
 
-选题：**Revisiting Collaborative Filtering by Unleashing the Power of Similarity**，SIGIR 2026，DOI 10.1145/3805712.3809606。
+机器学习理论课期末大作业，第8组。
 
-第8组：杨雯迪（24334153）、陈诺瑶（24334015）。代码仓库：https://github.com/Windy-Yang-1/ML-project。原交接包保持不变；本目录在其副本上修复复现入口、复核数据与权重、补做实验和报告。
+- 杨雯迪，24334153
+- 陈诺瑶，24334015
 
-复现范围：本项目是按课程要求在 ReChorus 和课程数据上进行的核心方法适配复现。数据、部分参数与评测协议未完全对齐论文原实验，不作为原论文全部数值结果的严格复现实验。
+论文：Mingyang Li et al. *Revisiting Collaborative Filtering by Unleashing the Power of Similarity*. SIGIR 2026. DOI: 10.1145/3805712.3809606。
 
-## 先看这些文件
+本项目在 ReChorus 中实现多跳、多集合 Jaccard 相似度模型，使用 MinHash 估计组合相似度，再结合用户嵌入和 MLP 进行排序。主体实验采用 Amazon Grocery 和 MovieLens-1M，与 POP、BPRMF、LightGCN 比较。报告还包含消融实验、平局分析、全库排序，以及论文同源 Gowalla 数据上的一阶 Jaccard 基线核验。
 
-最终报告已补充三次完成的论文参数对齐训练、课程数据全库排序复验，以及论文引用来源的 Gowalla 精确一阶基线核验。尚未完成的训练不计入结果。证据汇总见 `review/deadline/summary.json`；最终报告重建入口为 `python review/build_final_fast.py`，随后执行 `python review/render_report.py`。
+报告正文见 [FINAL_REPORT.md](FINAL_REPORT.md)，PDF 见 [课程报告](output/pdf/课程大作业报告_第8组.pdf)。仓库地址：https://github.com/Windy-Yang-1/ML-project。
 
-- `FINAL_REPORT.md`：可编辑报告，已按作业要求整理。
-- `output/pdf/课程大作业报告_复核版.pdf`：排版后的报告预览。
-- `review/复核说明.md`：修改内容、证据、遗留限制和提交前事项。
-- `review/material_audit.json`：数据统计、负例检查、文件摘要及历史结果对应关系。
-- `review/reevaluation/`：本次真实重新打分的指标与预测数组。
-- `review/cluster_bootstrap.json`：按用户聚类的配对 bootstrap。
-- `review/checkpoint_manifest.json`、`review/checkpoints/`：短文件名权重及配置，避免 Windows 长路径问题。
-- `runs/`：本次新运行的独立目录，保存配置、命令、数据摘要、日志和最佳权重。
+## 文件结构
+
+```text
+src/models/general/BidirectionalJaccard.py  模型实现
+src/helpers/BaseRunner.py                 训练、选权重和评测
+run_experiment.py                         实验入口
+analysis/                                相似度计算与评测工具
+review/                                  分析脚本、配置和结果汇总
+tests/                                   实现与恢复功能测试
+figures/                                 报告图表
+FINAL_REPORT.md                           报告正文
+```
+
+ReChorus 上游代码保留 MIT 许可证，见 [LICENSE](LICENSE)。上游项目：https://github.com/THUwangcy/ReChorus。
 
 ## 环境
 
-本次在 Windows、Python 3.11.5、CPU PyTorch 环境验证。精确版本在 `requirements.txt` 与 `review/environment_freeze.txt`。旧依赖文件已修正，移除了不能作为 pip 包安装的 `python`、`cudatoolkit`、`pickle` 等项。旧版保留在归档中。
-
-新机器安装（在项目根目录执行）：
+实验在 Windows、Python 3.11.5、CPU 版 PyTorch 上运行，依赖版本列在 `requirements.txt`。在仓库根目录用 PowerShell 执行：
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$py = (Resolve-Path .\.venv\Scripts\python.exe).Path
+& $py -m pip install -r requirements.txt
 ```
 
-当前电脑已在上一级大作业目录建立环境，本目录可直接使用 `..\.venv\Scripts\python.exe`。以下用 `python` 表示所选环境的解释器。生成 PDF 另装 `requirements-report.txt`。
+下文命令中的 `$py` 指上述环境的 Python。如果使用已有环境，将它改为对应解释器路径即可。
 
-## 数据与协议
+## 数据准备
 
-完整提交包提供 `data/Grocery_and_Gourmet_Food/`、`data/ML_1MTOPK/` 的 CSV，可直接运行。GitHub 仓库提供源码、报告和结果汇总，不含数据 CSV、权重与逐候选预测；克隆后，请将课程数据或完整提交包中的对应 CSV 放入上述目录，再执行训练。MovieLens 原始数据不在交接包内，不要为运行现成实验重新执行旧预处理脚本。
+GitHub 和正式提交包包含代码、报告、图表及结果汇总，不包含数据 CSV、权重和逐候选预测。运行前需要把课程数据或单独实验备份中的 CSV 放入以下目录：
 
-每条评测记录是 **1 正例 + 99 负例 = 100 候选**。Grocery 候选负例允许重复；本次保持原列表。MovieLens 测试 2,877 条记录来自 226 位用户，新增统计分析按用户聚类重采样。Reader 缓存缺失时会从 CSV 自动重建；更换 CSV 后应删除对应 `BaseReader.pkl` 或使用主程序的 `--regenerate 1`。
+```text
+data/Grocery_and_Gourmet_Food/train.csv
+data/Grocery_and_Gourmet_Food/dev.csv
+data/Grocery_and_Gourmet_Food/test.csv
+data/ML_1MTOPK/train.csv
+data/ML_1MTOPK/dev.csv
+data/ML_1MTOPK/test.csv
+```
 
-## 新训练与基线
+CSV 使用制表符分隔，包含 `user_id`、`item_id`、`time`；验证和测试文件另有 `neg_items` 列，内容为负例ID列表。Reader 首次运行时会生成 `BaseReader.pkl` 缓存。更换数据后要删除相应缓存或在主程序中使用 `--regenerate 1`。
+
+MovieLens 转换脚本位于 `data/MovieLens_1M/preprocess_movielens_topk.py`。若从原始数据处理，先将 `ratings.dat`、`movies.dat` 放入 `data/MovieLens_1M/ml-1m/ml-1m/`，再运行该脚本。预处理为评分不低于4分、正例5-core和全局时间窗口划分；与报告对照时应核对 `review/material_audit.json` 中的数据摘要。
+
+## 运行实验
+
+主配置为两跳、两路、签名128、用户嵌入64维、学习率0.0001、batch 256，最多训练三轮：
 
 ```powershell
-python run_experiment.py --dataset Grocery_and_Gourmet_Food --epochs 3 --seed 0
-python run_experiment.py --dataset ML_1MTOPK --epochs 3 --seed 0
-python run_experiment.py --dataset Grocery_and_Gourmet_Food --hop 1 --epochs 3
-python run_experiment.py --model BPRMF --dataset Grocery_and_Gourmet_Food --epochs 70
-python run_experiment.py --model BPRMF --dataset ML_1MTOPK --epochs 20
-python run_experiment.py --model LightGCN --dataset Grocery_and_Gourmet_Food --epochs 5
-python run_experiment.py --model LightGCN --dataset ML_1MTOPK --epochs 5
-python run_experiment.py --model POP --dataset ML_1MTOPK
+& $py run_experiment.py --dataset Grocery_and_Gourmet_Food --epochs 3 --seed 0
+& $py run_experiment.py --dataset ML_1MTOPK --epochs 3 --seed 0
 ```
 
-每次新建 `runs/时间戳_模型/`，不会覆盖先前权重。显式按验证集 **NDCG@5** 选权重，训练前不打印测试集指标，训练中不按测试集选模型。`--dry_run` 只打印实际命令。`--lr`、`--signature`、`--hop`、`--way` 可用于预先设定的后续实验。
-
-CPU 上 MovieLens 的逐边训练特征代价较高，本次试跑未完成、未计入结果。原有 seed 1、2 权重均完成重新打分，可用于检查报告。
-
-## 复核与结果再生成
+一跳对照将 `--hop` 改为1。框架基线的命令如下：
 
 ```powershell
-python review/audit_materials.py
-python review/reevaluate.py
-python review/evaluate_run.py --run runs/具体运行目录 --tag retrained_seed0
-python review/cluster_bootstrap.py
-python review/benchmark_checked.py
-python review/build_report.py
-python review/render_report.py
+& $py run_experiment.py --dataset Grocery_and_Gourmet_Food --hop 1 --epochs 3
+& $py run_experiment.py --model BPRMF --dataset Grocery_and_Gourmet_Food --epochs 70
+& $py run_experiment.py --model BPRMF --dataset ML_1MTOPK --epochs 20
+& $py run_experiment.py --model LightGCN --dataset Grocery_and_Gourmet_Food --epochs 5
+& $py run_experiment.py --model LightGCN --dataset ML_1MTOPK --epochs 5
+& $py run_experiment.py --model POP --dataset ML_1MTOPK
 ```
 
-`reevaluate.py` 对 14 个历史权重重新打分，写到 `review/reevaluation/`，不覆盖 `analysis/` 的历史 JSON。补跑权重另用 `evaluate_run.py`。bootstrap 前需有预测数组，本次已经提供。微基准建议在没有其他训练任务时运行。
+每次运行会新建 `runs/时间戳_模型/`，保存命令、配置、数据摘要、日志和最佳权重。主实验按验证集 NDCG@5 选权重，不在训练前或训练中查看测试指标。`--dry_run` 可查看将要执行的命令。
 
-单个短名称权重也可用通用入口检查，替换为清单中实际存在的文件：
+补充实验采用论文正文列出的8维嵌入、学习率0.01、batch 64、最多六轮，并固定按验证集 NDCG@20 选权重。例如显式随机排列版本：
 
 ```powershell
-python analysis/tie_aware_eval.py --checkpoint review/checkpoints/ML_1MTOPK_seed1_ml1m.pt --tag manual_check --output_dir review/manual_check
+& $py run_experiment.py --dataset Grocery_and_Gourmet_Food --emb_size 8 --lr 0.01 --batch_size 64 --epochs 6 --early_stop 0 --main_metric NDCG@20 --hop 2 --way 3 --signature 256 --hash_family permutation
 ```
 
-短名称权重配有同名 `.pt.json` 配置，不能只复制 `.pt` 丢掉配置。
+将 `--hash_family` 改为 `affine` 可运行仿射哈希版本。具体已完成配置和指标见 `review/deadline/summary.json`；未完成训练没有计入报告。
 
-## 测试
+## 评测与结果
+
+主实验每条记录包含一个正例和99个负例，共100个候选。Grocery 列表中有重复负例，实验沿用原列表。相同分数分别报告悲观、随机打破平局的期望、乐观三种口径；报告主表使用期望口径。MovieLens 测试记录来自226位用户，统计分析按用户聚类重采样。
+
+全库排序对全部商品评分，排除训练及验证正例，以用户为单位计算 Recall 和 NDCG。Grocery 扩展模型使用预先固定的512位用户，MovieLens 使用全部226位测试用户。它们与抽样排序的结果分开报告。
+
+| 结果内容 | 文件 |
+|---|---|
+| 主实验、消融的重新打分指标 | `review/reevaluation/metrics_*.json` |
+| 用户聚类 bootstrap | `review/cluster_bootstrap.json` |
+| 数据统计与文件摘要 | `review/material_audit.json` |
+| MinHash 误差和重复计时 | `review/benchmark_checked.json` |
+| 补充训练、全库排序和同源数据核验 | `review/deadline/summary.json` |
+
+完整实验备份中有权重与预测数组。重评短名称权重时，需保留对应 `.pt.json` 配置：
 
 ```powershell
-python -m unittest discover -s tests -v
+& $py analysis/tie_aware_eval.py --checkpoint review/checkpoints/ML_1MTOPK_seed1_ml1m.pt --tag check --output_dir review/manual_check
 ```
 
-覆盖训练正例删边、候选打乱、与独立重建小图比较、批量与标量特征一致性、平局期望的枚举验证。实数据比对另存于 `review/training_optimization.json` 和各复算指标文件。
+Gowalla 精确一阶基线的复验脚本会下载 BIGCF 公开划分，检查统计和训练/测试重叠，再进行全库排序：
 
-## 历史材料与提交
+```powershell
+& $py review/original_gowalla_baseline.py
+```
 
-`log/`、`queue_logs/`、`analysis/` 原有 JSON、`experiment_results.csv` 均为历史记录。旧队列、断点续跑和清理脚本包含原电脑绝对路径；当前复现请使用上述新入口。
+该实验只核验一阶基线。课程数据上的扩展模型结果、同源数据基线结果，都不能直接代替论文原始设置下的全部实验结论。
 
-交接原报告、上游 README 等备份在 `review/archive/`。保留 ReChorus 的 MIT 许可证，上游说明见 `docs/README_UPSTREAM.md`。
+## 测试、恢复与报告生成
 
-报告已填写第8组、两位成员姓名学号和仓库链接。提交前核对分工安排符合实际，并同步最新版代码。正式压缩包名为 `期末作业-小组编号(8)-杨雯迪-陈诺瑶.zip`，含报告和代码；数据、权重与日志留作独立实验备份。
+```powershell
+& $py -m unittest discover -s tests -v
+```
+
+测试覆盖训练边排除、候选打乱、签名压缩、随机排列、批量特征、平局指标，以及磁盘断点中的模型、Adam和随机数状态恢复。
+
+新训练每完成一轮保存 `runs/运行目录/resume/state.pt`。有完整断点时，可用 `review/resume_saved_run.py --run runs/运行目录` 继续；只有 `best.pt` 权重时不能精确恢复优化器状态。恢复说明见 `review/暂停与恢复说明.md`。
+
+报告根据已保存的实验汇总生成，不需要重新训练：
+
+```powershell
+& $py -m pip install -r requirements-report.txt
+& $py review/build_final_fast.py
+& $py review/render_report.py
+```
+
+PDF 导出脚本使用 Windows 自带的宋体、黑体。其他系统需将 `review/render_report.py` 中字体路径改为本机可用的中文字体。
